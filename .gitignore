@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Preprint de PrecPack: se cita, no se redistribuye
+Fuentes/*.pdf
+
+# Archivos temporales de Office
+~$*
+
+# Versiones antiguas de los documentos (la historia sigue en git desde aquí)
+Borrador BPP-GP reparación CP-SAT en PrecPack_[3-9].docx
+Borrador BPP-GP reparación CP-SAT en PrecPack_10.docx
+Guía de factibilidad BPP-GP revisada.docx
+Guía de factibilidad BPP-GP revisada_[2-7].docx
+Guion y conceptos BPP-GP.docx
+Guion y conceptos BPP-GP_2.docx
+Guía de seguimiento BPP-GP.docx

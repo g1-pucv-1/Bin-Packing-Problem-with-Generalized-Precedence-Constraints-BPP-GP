@@ -1,0 +1,78 @@
+diff --git a/code/src/initial_bounds.cpp b/code/src/initial_bounds.cpp
+index eb9a49c..0f2a169 100644
+--- a/code/src/initial_bounds.cpp
++++ b/code/src/initial_bounds.cpp
+@@ -13,6 +13,8 @@
+ #include <chrono>
+ #include <cstddef>
+ #include <cstdint>
++#include <cstdlib>
++#include <iostream>
+ #include <limits>
+ #include <numeric>
+ #include <optional>
+@@ -3343,6 +3345,42 @@ InitialBoundsResult compute_initial_bounds(
+         run_bounded_dp(*initialization_deadline);
+     }
+ 
++    if (original.problem_type == "BPP-GP" &&
++        incumbent.bin_count > result.lower_bound &&
++        deadline.remaining_seconds() > 0.1 &&
++        std::getenv("PRECPACK_PILOT_REPAIR_PIPE") != nullptr) {
++        const Assignment current = map_to_original(working, incumbent);
++        std::cout << "REPAIR " << result.lower_bound << ' '
++                  << deadline.remaining_seconds();
++        for (int bin : current.bin_of_item) {
++            std::cout << ' ' << bin + 1;
++        }
++        std::cout << std::endl;
++
++        Assignment repaired;
++        if (!(std::cin >> repaired.bin_count)) {
++            throw std::runtime_error("pilot repair response is missing");
++        }
++        if (repaired.bin_count != 0) {
++            if (repaired.bin_count >= current.bin_count ||
++                repaired.bin_count < result.lower_bound) {
++                throw std::runtime_error("pilot repair returned an invalid horizon");
++            }
++            for (std::size_t i = 0; i < current.bin_of_item.size(); ++i) {
++                int bin = 0;
++                if (!(std::cin >> bin) || bin < 1 || bin > repaired.bin_count) {
++                    throw std::runtime_error("pilot repair returned an invalid position");
++                }
++                repaired.bin_of_item.push_back(bin - 1);
++            }
++            std::string diagnostic;
++            if (!check_assignment(original, repaired, &diagnostic)) {
++                throw std::runtime_error("pilot repair failed assignment check: " + diagnostic);
++            }
++            incumbent = map_from_original(working, repaired);
++        }
++    }
++
+     if (config.bbr_initialization_mode &&
+         incumbent.bin_count > result.lower_bound) {
+         const UbMinusOneWindows windows = compute_ub_minus_one_windows(
+diff --git a/code/src/solver.cpp b/code/src/solver.cpp
+index 440bc2e..2cf142a 100644
+--- a/code/src/solver.cpp
++++ b/code/src/solver.cpp
+@@ -13,6 +13,7 @@
+ #include <algorithm>
+ #include <chrono>
+ #include <cmath>
++#include <cstdlib>
+ #include <limits>
+ #include <memory>
+ #include <stdexcept>
+@@ -190,6 +191,9 @@ Solution solve(const Instance& instance, const Config& requested_config) {
+         initialization_config.initialization_time_limit_seconds =
+             std::min(3.0, 0.1 * config.time_limit_seconds);
+     }
++    if (std::getenv("PRECPACK_PILOT_EXTRA_INIT") != nullptr) {
++        initialization_config.initialization_time_limit_seconds += 0.75;
++    }
+     constexpr std::uint64_t kMegabyte = 1024U * 1024U;
+     solution.bbr_stats.memory_limit_bytes =
+         config.bbr_memory_limit_mb * kMegabyte;

@@ -1,0 +1,10 @@
+# Huellas tras recompilar MSVC con /STACK:8388608 (17-12-2026)
+76c8bb55e37c7fa59b99b0859c3f9df4475d8a8bc1311877044ef8db51a565c3 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildplain/precpack.exe
+4e94399429414ef69b9ad1df8bb0cccb364ebdba5644c9e0a742c722b0945c82 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildmsvc_plain/Release/precpack.exe
+9769e70e9af6bd5a3902ddbe02031410cd2c200eab850a181370634e56494021 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildmsvc_grb/Release/precpack.exe
+30ce27d7748e337521ca2967efce1e9fd40f3ad08ad874e9e80c10f01de2a4a2 *tamano_busqueda.py
+bb69baa74f986da9e46a3969bd5e24d8e6eb236d626bd0cb65399bb5b237e844 *tamano_busqueda.csv
+88894405769a08623dfbfbe4134f1a162619ae4dc637011c2a6b4daedf75b3ee *comparar_gurobi.py
+55d28b6fdd3683bbaa856085aec437296e55784b8a606ae3b155958721201cd0 *comparar_gurobi.csv
+53d07a650795f655fa2bd2d0a0b592568514ac53b045f03b03f1a76b861fd8c1 *analizar_comparar_gurobi.py
+7741636295b398b70583c357e58323bec1f4388cd04f376cde2db97ceb279935 *parche (git diff de PrecPack e1c4291)

@@ -1,0 +1,2 @@
+4ee8727b87c1d71c17973a868bf9dbb27a9d3e421cf505e13a24767f4eb407e2 *diagnosticar.py
+60c065ea2739970e6ca0d8b05cfdde45cd9ecd9fb308918e76f1e682464c630c *referencia_primal.py

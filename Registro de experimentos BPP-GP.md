@@ -1,0 +1,225 @@
+# Registro de experimentos BPP-GP
+
+Una tabla por experimento, con las seis celdas del formato: Fecha, Quién, Qué se probó, Datos o instancias, Semilla y versión, Resultado y conclusión.
+
+**Versión común a todos los experimentos:**
+- PrecPack en la revisión e1c4291, compilado sin Gurobi.
+- OR-Tools 9.15.6755 (CP-SAT) y Python 3.11.
+- Un hilo por ejecución.
+
+El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
+
+---
+
+## Experimento 1. Prueba piloto: reparación externa a 5 s
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Viernes 11 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Una reparación CP-SAT por fuera de PrecPack. PrecPack genera una solución inicial en 1 s. Luego la reparación guiada por el grafo y la aleatoria intentan eliminar una posición, con el tiempo que queda hasta 5 s. Se comparan con PrecPack original a 5 s. |
+| **Datos o instancias** | 30 instancias Otto de la familia de separaciones 0–3: 10 por tamaño (500, 750 y 1.000 ítems), sorteadas. |
+| **Semilla y versión** | Semilla 20261211 para el sorteo y el brazo aleatorio; CP-SAT con random_seed = 1. Script `piloto_otto.py` y versión común. Memoria BBR de 4.096 MiB. |
+| **Resultado y conclusión** | 4 instancias ya llegaban certificadas. De las 26 abiertas, la guiada mejoró la solución inicial en 19 y la aleatoria en 18. Pero frente al original a 5 s, la guiada tuvo 6 mejoras, 5 empates y 19 retrocesos de UB. El original certificó 7 instancias y las versiones externas, 4. **Conclusión:** reparar por fuera le quita tiempo a la búsqueda exacta, así que la reparación debe ir integrada en PrecPack. |
+
+## Experimento 2. Piloto integrado a 5 s
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Viernes 11 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | La reparación integrada en PrecPack, mediante un parche que la ejecuta entre la inicialización y la búsqueda exacta (BBR), con hasta 0,75 s. Se compararon 3 brazos a 5 s: original, reparación aleatoria y reparación guiada. |
+| **Datos o instancias** | 12 instancias Otto 0–3: las 4 primeras de cada tamaño, en el orden sorteado en el experimento 1. |
+| **Semilla y versión** | Semilla 20261211; el brazo aleatorio usa 20261211 + índice. Script `piloto_integrado.py` y versión común. |
+| **Resultado y conclusión** | Guiada frente al original: 7 mejoras de UB, 5 empates y 0 retrocesos. Aleatoria frente al original: 6, 6 y 0. Los tres brazos certificaron los mismos 3 óptimos. La brecha media bajó de 5,50 a 4,92 posiciones con la guiada. **Conclusión:** integrada, la reparación ya no tiene retrocesos. Se decide probarla a 75 s y agregar un control de inicialización ampliada. |
+
+## Experimento 3. Acción 1: piloto integrado a 75 s
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Viernes 11 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | 4 brazos con 75 s de tiempo total cada uno: original, inicialización ampliada (3,75 s en lugar de 3 s), reparación aleatoria y reparación guiada; las dos reparaciones con hasta 0,75 s. Se midieron los certificados de optimalidad y la UB final. |
+| **Datos o instancias** | Las mismas 12 instancias Otto 0–3 del experimento 2; 48 corridas. |
+| **Semilla y versión** | Semilla 20261211: el orden de los brazos usa 20261211 + rango y el brazo aleatorio, 20261211 + índice. Script `evaluar_75.py` y binario `buildplain/precpack.exe`. Memoria BBR de 24.576 MiB. |
+| **Resultado y conclusión** | Certificados: guiada 8/12; original, inicialización ampliada y aleatoria, 6/12 cada uno. Tiempo medio hasta certificar (RMST a 75 s): 32,49 s la guiada, frente a 44,16, 44,44 y 44,62 s. La guiada mejoró la UB del original en 3 casos, sin retrocesos. **Conclusión:** es un indicio, no una prueba (p = 0,50). La ventaja descansa en 2 instancias con brecha de una posición, lo que motiva activar la reparación solo cuando la brecha es pequeña. |
+
+## Experimento 4. Acción 2: margen de mejora en la cota superior
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Viernes 11 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si en los casos que PrecPack deja abiertos a 75 s existe una solución mejor que la encontrada. Se usó una búsqueda de referencia de hasta 30 min por caso: vecindarios CP-SAT, PrecPack extendido a 300 s y, si hacía falta, el modelo completo en CP-SAT. Se complementó con una validación cruzada de soluciones entre familias. |
+| **Datos o instancias** | 61 pares cribados con PrecPack a 75 s, de los que se retuvieron 30 abiertos. Son de 750 y 1.000 ítems, 15 por familia (0–1 y 0–3), y corresponden a 19 bases distintas. Se excluyeron las bases del piloto. |
+| **Semilla y versión** | Semilla 20261211 + n para el orden de selección, con cuotas de 8, 7, 7 y 8 casos por estrato. Versión común. |
+| **Resultado y conclusión** | Se demostró una solución mejor en 18 de 30 casos: 15 por la búsqueda larga y 3 por la validación cruzada. Se ahorraron 25 posiciones sobre 443 de brecha inicial. Los 12 casos restantes quedaron indeterminados. **Conclusión:** el margen de mejora existe, y estas cifras son un mínimo demostrado. |
+
+## Experimento 5. Prueba de humo de la medición del tiempo hasta certificado
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si los scripts nuevos de ejecución y análisis (`ejecutar_brazos.py` y `analizar_certificacion.py`) miden bien el tiempo hasta el certificado. También se verificó que la lista reservada quede bloqueada y que el tiempo de la reparación se cuente dentro del tiempo de PrecPack. |
+| **Datos o instancias** | 2 pares: 500_72 de la familia 0–3, para repetir un caso de la acción 1, y 500_215 de la familia 0–1. Los 4 brazos a 75 s. |
+| **Semilla y versión** | Semilla 20261211 para los brazos. Binario `buildplain/precpack.exe`, SHA-256 76c8bb55…a565c3. |
+| **Resultado y conclusión** | En 500_215 los 4 brazos certificaron 108 en 0,17 s. En 500_72 se reprodujo la acción 1: original 3,67 s y guiada 3,09 s. El tiempo de PrecPack difiere del tiempo de reloj en menos de 0,1 s, y el bloqueo de la lista funciona. **Conclusión:** la medición es válida. |
+
+## Experimento 6. Primer diseño: 60 pares sin filtrar
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Los 4 brazos a 75 s en pares sorteados al azar, para ajustar la regla de activación. En 24 pares se repitió el original para medir el ruido entre corridas idénticas. |
+| **Datos o instancias** | 60 pares: 30 bases (10 por tamaño) con sus dos familias, fuera de las 64 bases ya usadas. En total, 264 corridas. |
+| **Semilla y versión** | Semilla 20261215 para el sorteo y 20261211 para los brazos. Scripts `seleccionar_diseno.py` y `ejecutar_brazos.py`; binario `buildplain`. |
+| **Resultado y conclusión** | Certificados: original 31/60, inicialización ampliada 31, aleatoria 32 y guiada 32. Hubo un solo caso decisivo, es decir, uno solo en que certificó un brazo y el otro no. La reparación se activó en 34 pares y, en 31 de ellos, la brecha era de más de 3 posiciones; la brecha de una posición apareció en solo 2. Ruido entre corridas idénticas: mediana de 0,01 s y máximo de 0,66 s. **Conclusión:** sobre pares al azar el efecto es nulo, porque la reparación solo certifica con brecha 1. Se abandonan los 120 pares reservados al azar y se pasa a un cribado por brecha. |
+
+## Experimento 7. Control de reproducibilidad de la brecha inicial
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la brecha al terminar la inicialización (UB − LB) se repite entre corridas, para poder usarla como criterio de selección. PrecPack se corre solo hasta el punto de reparación. |
+| **Datos o instancias** | Los 72 pares ya corridos: 12 de la acción 1 y 60 del primer diseño. |
+| **Semilla y versión** | Sin semilla aleatoria, porque la inicialización de PrecPack es determinista. Script `cribar_brecha.py` y binario `buildplain`. |
+| **Resultado y conclusión** | Tardó 43 s, sin fallas. 70 de 72 pares coinciden con la LB y la UB registradas antes; los otros 2 cambian en una posición (750_145 0–3 y 1000_23 0–3). Dentro de una misma sesión, la guiada y la aleatoria coinciden en 72 de 72. **Conclusión:** el criterio es estable, con cerca de un 3 % de variación. Se analiza por intención de tratar: vale la brecha medida en el cribado. |
+
+## Experimento 8. Cribado completo por brecha inicial
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Medir la brecha al terminar la inicialización en todos los pares de 500 a 1.000 ítems, para identificar los de brecha 1. Luego se separaron, por instancia base, los pares de diseño y los de evaluación. |
+| **Datos o instancias** | 3.150 pares: 525 bases por tamaño, 3 tamaños y 2 familias. |
+| **Semilla y versión** | Semilla 20261216 para repartir las bases entre diseño y evaluación. Scripts `cribar_brecha.py` y `seleccionar_brecha1.py`; binario `buildplain`. Listas congeladas con SHA-256: evaluación 3b149acf…035033 y diseño f1726b97…2c92. |
+| **Resultado y conclusión** | Unos 30 min en 4 núcleos, sin fallas. Brecha 0: 1.259 pares; brecha 1: 243 (7,7 %); brecha 2–3: 145; brecha de 4 o más: 1.503. Quedaron 151 pares de evaluación (150 bases) y 92 de diseño (90 bases). **Conclusión:** la población objetivo existe y alcanza para una evaluación con potencia suficiente, pero solo representa el 7,7 % de los pares. |
+
+## Experimento 9. Diseño con brecha 1
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Los 4 brazos a 75 s en los pares de diseño con brecha 1, para comprobar el efecto antes de congelar el protocolo. |
+| **Datos o instancias** | 92 pares de diseño con brecha 1 (90 bases); 368 corridas. |
+| **Semilla y versión** | Semilla 20261211 para los brazos. Scripts `ejecutar_brazos.py` y `analizar_certificacion.py`; binario `buildplain`. |
+| **Resultado y conclusión** | Certificados: original 49, inicialización ampliada 50, aleatoria 63 y guiada 71. Guiada frente al original: 22 a 0 en casos decisivos (p < 0,001), con ΔRMST de −19,1 s. Guiada frente a la aleatoria: 8 a 0 (p = 0,008). No empeoró ninguna UB. **Conclusión:** el efecto es claro, así que el protocolo se congela sin ajustes. |
+
+## Experimento 10. Evaluación confirmatoria con brecha 1
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 14 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Los 4 brazos a 75 s, en una sola corrida y con el protocolo congelado. Hipótesis: la guiada supera a cada control. Se usó la prueba del signo con α = 0,05 y corrección de Holm. |
+| **Datos o instancias** | 151 pares de evaluación con brecha 1 (150 bases), nunca usados antes; 604 corridas. |
+| **Semilla y versión** | Semilla 20261211 para los brazos. Huellas SHA-256 congeladas de la lista, los scripts y el binario (detalle en `PROTOCOLO.md`). |
+| **Resultado y conclusión** | Sin fallas. Certificados a 75 s: original 84/151, inicialización ampliada 86, aleatoria 104 y guiada 120. Tiempo medio hasta certificar: 41,75; 41,23; 30,71 y 21,79 s. Casos decisivos de la guiada: 36 a 0 frente al original, 34 a 0 frente a la inicialización ampliada y 16 a 0 frente a la aleatoria, todos con p < 0,001 tras Holm. No empeoró ninguna UB; cuando todos certifican, el costo mediano es de +0,05 s. **Conclusión:** la hipótesis se confirma para las instancias con brecha inicial de una posición. |
+
+## Experimento 11. Diagnóstico de los pares sin certificar
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 15 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Por qué la guiada no certifica algunos pares. Clases: A, existe una solución en la LB; B, la UB ya era óptima; C, indeterminado. Primero PrecPack original durante 600 s con 4 GiB; si seguía abierto, vecindarios de CP-SAT durante 60 s y el modelo completo con una posición menos durante 300 s. |
+| **Datos o instancias** | 52 pares con brecha 1 que la guiada no certificó a 75 s: 31 de la evaluación y 21 del diseño. |
+| **Semilla y versión** | Vecindarios con semilla 20261211 + crc32(instancia) mod 1000; CP-SAT con random_seed 1 y 1 worker. Scripts `diagnosticar.py` y `referencia_primal.py`, con huellas en `huellas.txt`; binario `buildplain`. |
+| **Resultado y conclusión** | 19 A (17 resueltos por PrecPack en 78–485 s y 2 por los vecindarios), 0 B y 33 C (26 sin memoria y 7 por tiempo; concentrados en 750 y 1000 de separation-01). **Conclusión:** en todos los casos decididos la LB ya era óptima y faltó encontrar la solución, así que la reparación tiene margen por el lado primal. Como probar un B es más difícil, los C pueden esconder casos de ambos tipos. Detalle en `Diagnostico sin certificar/informe_diagnostico.md`. *Actualización (experimento 12):* 750_18 y 750_286 pasan de C a A, así que quedan 21 A, 0 B y 31 C. |
+
+## Experimento 12. Distancia a la solución y reparación con todas las posiciones
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 15 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Primero, cuántos ítems separan el incumbente de la guiada de una solución con una posición menos: se buscó con CP-SAT la más cercana, con 30 s y 8 workers por par. Después, fuera de PrecPack, si una reparación guiada que recorre todas las posiciones, y no solo las 12 primeras, encuentra la solución que faltó. Se usaron rondas de 24, 48 y 80 ítems, hasta 20 s, con la reparación actual como control. |
+| **Datos o instancias** | Distancia: los 19 pares de clase A del diagnóstico. Reparación: los 52 pares sin certificar. |
+| **Semilla y versión** | CP-SAT con random_seed 1. Vecindario guiado determinista, sin semilla. Scripts `distancia.py` y `probar_todas_posiciones.py`, con las funciones de reparación de `piloto_otto.py`. |
+| **Resultado y conclusión** | En 17 pares la distancia mínima quedó sin determinar. En los otros 2 bastaba mover 13 y 7 ítems, pero la posición que había que eliminar estaba fuera de las 12 probadas. El control no encontró solución en ningún par; la variante la encontró en 5 de 52, 3 de ellas en menos de 0,8 s, y dos pares pasaron de la clase C a la A. **Conclusión:** recorrer todas las posiciones rescata alrededor del 10 % de los fallos, una mejora pequeña. En la mayoría de los pares ningún vecindario de hasta 80 ítems tiene solución. Detalle en `Mejoras de la reparacion/informe_todas_posiciones.md`. |
+
+## Experimento 13. Diseño de la reparación iterativa con brecha 2–3
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 15 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Una reparación guiada iterativa: tras cada posición eliminada vuelve a reparar, y después de las 12 posiciones de siempre prueba el resto, con los mismos 0,75 s en total. Se comparó a 75 s con el original y con la guiada actual en pares con brecha 2 o 3. |
+| **Datos o instancias** | 48 pares de diseño con brecha 2 o 3 (24 y 24), todos de separation-03, elegidos con `seleccionar_brecha23.py`; 144 corridas. |
+| **Semilla y versión** | Selección con semilla 20261217; orden de los brazos con 20261211 + rango. Scripts `reparacion_iterativa.py`, `ejecutar_brecha23.py` y `analizar_certificacion.py` (copia con el brazo iterativo); binario `buildplain`. Huellas en `Brecha 2-3/huellas.txt`. |
+| **Resultado y conclusión** | Sin fallas. Certificados a 75 s: original 31, guiada 34 e iterativa 38; RMST de 39,9, 35,0 y 28,1 s. Frente al original, 7 a 0 en casos decisivos (p = 0,016); frente a la guiada, 4 a 0 (p = 0,125). La ganancia se concentra en la brecha 2. En 8 pares la iterativa llegó a la LB y todos certificaron. Ninguna UB empeoró, y cuando los tres certifican el costo mediano es de +0,2 s. **Conclusión:** el efecto va en la dirección esperada y la implementación funciona; el protocolo se mantiene sin cambios para la evaluación de 97 pares. |
+
+## Experimento 14. Evaluación confirmatoria de la reparación iterativa con brecha 2–3
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 15 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | El original, la guiada actual y la iterativa a 75 s, con el protocolo congelado. H1: la iterativa supera al original. H2: la iterativa supera a la guiada. Prueba del signo con α = 0,05 y corrección de Holm. |
+| **Datos o instancias** | 97 pares de evaluación con brecha 2 o 3 (97 bases nunca usadas); 291 corridas. |
+| **Semilla y versión** | Selección con semilla 20261217; orden de los brazos con 20261211 + rango. Huellas congeladas y verificadas en `Brecha 2-3/huellas.txt`. |
+| **Resultado y conclusión** | Sin fallas. Certificados a 75 s: original 57/97, guiada 59 e iterativa 75; RMST de 39,5, 39,1 y 25,9 s. H1: 18 a 0 en casos decisivos (p Holm = 1,5·10⁻⁵), ΔRMST −13,6 s. H2: 16 a 0 (p Holm = 3,1·10⁻⁵), ΔRMST −13,1 s. Ninguna UB empeoró; cuando los tres certifican, el costo mediano es de +0,2 s. **Conclusión:** la reparación iterativa extiende el beneficio a las brechas 2 y 3. La guiada de un solo paso no sirve allí (2 a 0 frente al original). |
+
+## Experimento 15. Reparación iterativa con más presupuesto
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 16 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Fuera de PrecPack: si la reparación iterativa sigue avanzando hacia la LB cuando se le dan 5 o 20 s en lugar de 0,75 s. |
+| **Datos o instancias** | Los 22 pares de la evaluación con brecha 2–3 que la iterativa no certificó: 14 con avance parcial y 8 sin avance. |
+| **Semilla y versión** | Vecindario guiado determinista; CP-SAT con random_seed 1. Scripts `verificar_mas_tiempo.py` y `reparacion_iterativa.py`. |
+| **Resultado y conclusión** | Con 0,75 s ninguno llega a la LB; con 5 s llega 1 y con 20 s, 2 (1000_157 y 1000_155). En 6 pares se agota toda la lista de vecindarios sin solución. **Conclusión:** el presupuesto no es el cuello de botella, sino el último paso hasta la LB; un presupuesto renovable no se justifica. Detalle en `Brecha 2-3/informe_mas_tiempo.md`. |
+
+## Experimento 16. Diseño de la reparación iterativa con brecha 4–6
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 16 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | La reparación iterativa, sin cambios (0,75 s), frente al original a 75 s, en pares con brecha de 4 a 6 posiciones. |
+| **Datos o instancias** | 53 pares de diseño con brechas 4, 5 y 6 (20, 14 y 19), elegidos con `seleccionar_brecha46.py`; 106 corridas. |
+| **Semilla y versión** | Selección con semilla 20261218; orden de los brazos con 20261211 + rango. Scripts `ejecutar_brecha46.py` y `Brecha 2-3/reparacion_iterativa.py`; binario `buildplain`. Huellas en `Brecha 4-6/huellas.txt`. |
+| **Resultado y conclusión** | Sin fallas. Certificados a 75 s: original 31/53 e iterativa 33/53; RMST de 47,6 y 45,5 s; casos decisivos 2 a 0 (p = 0,5). La iterativa nunca llegó a la LB: en 38 pares avanzaba cuando se agotaron los 0,75 s. Mejoró la UB en 10 pares sin empeorar ninguna. **Conclusión:** con brecha 4–6 el efecto es pequeño y el presupuesto limita. No se corrió la evaluación. |
+
+## Experimento 17. Reparación iterativa con más presupuesto en brecha 4–6
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 16 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Fuera de PrecPack: si 5 o 20 s de reparación iterativa, en vez de 0,75 s, llevan la UB hasta la LB en los pares con brecha 4–6. |
+| **Datos o instancias** | Los 53 pares del diseño con brecha 4–6, desde la última solución reparada (o la asignación final si no hubo pasos). |
+| **Semilla y versión** | Vecindario guiado determinista; CP-SAT con random_seed 1. Scripts `verificar_mas_tiempo46.py` y `Brecha 2-3/reparacion_iterativa.py`. |
+| **Resultado y conclusión** | La UB baja en 1, 13 y 22 pares con 0,75, 5 y 20 s, pero ninguno llega a la LB que no hubiera alcanzado ya; la brecha restante media pasa de 2,57 a 2,09. En 12 de los 33 pares certificados el óptimo supera la LB inicial. **Conclusión:** más presupuesto no basta. No se corre la evaluación de 107 pares; la extensión queda en brechas de 1 a 3, y la de 4–6 se informa como resultado negativo. |
+
+## Experimento 18. Robustez con límite de 300 s
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 16 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la ventaja a 75 s es solo adelanto: el original y el método (guiada en brecha 1, iterativa en brecha 2–3) con límite de 300 s, en los pares que el original no certificó a 75 s. Protocolo congelado antes de correr (`Robustez 300s/PROTOCOLO.md`). |
+| **Datos o instancias** | 107 pares de las dos evaluaciones confirmatorias: 54 decisivos a 75 s y 53 en que ninguno certificó. 214 corridas, 0 fallas. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 4 GiB por proceso, 3 procesos en paralelo; orden de brazos `random.Random(20261211 + rango)`. Scripts `ejecutar_robustez.py` y `analizar_robustez.py`. |
+| **Resultado y conclusión** | Con 300 s, el original alcanza solo 12 de los 54 decisivos (8 de 36 en brecha 1 y 4 de 18 en brecha 2–3), con mediana de 100–136 s, frente a unos 3 s del método. En 39 de los 54 el original se queda sin memoria (mediana 125 s). En los "ninguno", ambos certifican casi los mismos pares (7 y 7; 7 y 8). Población completa a 300 s: brecha 1, 127 frente a 99 de 151, 28–0, p = 7,5e-9, RMST 60,3 frente a 126,3 s; brecha 2–3, 83 frente a 68 de 97, 16–1, p = 2,7e-4, RMST 66,2 frente a 115,6 s. Corridas sin memoria: original 70, guiada 18, iterativa 11. **Conclusión:** la ventaja se mantiene a 300 s. En la mayoría de los decisivos el método certifica casos que el original no resuelve con 300 s y 4 GiB, no solo los adelanta. |
+
+## Experimento 19. Vecindario por proximidad
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Jueves 17 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Fuera de PrecPack: si dejar que CP-SAT elija qué ítems mover, en un modelo global que parte del incumbente factible, encuentra la solución en la LB donde la reparación no la encuentra. Es la búsqueda por proximidad de Fischetti y Monaci (2014) adaptada a CP-SAT. Protocolo congelado (`Proximidad/PROTOCOLO.md`). Un sondeo previo mostró que la proximidad pura, que pide UB − 1 desde una pista infactible, no encuentra ninguna solución en 10–15 s. |
+| **Datos o instancias** | 74 pares que la reparación no certificó a 75 s: 52 de brecha 1 (21 de clase A, con solución conocida, y 31 de clase C, sin decidir) y 22 de brecha 2–3. 222 corridas sin fallas. |
+| **Semilla y versión** | CP-SAT 9.15 con random_seed 1. Tres variantes con 20 s: C, el control con todas las posiciones o la iterativa, con 1 worker; V1, vaciar las posiciones sobre la LB, con 8 workers; V2, V1 más una penalización por ítem movido, con 8 workers. Scripts `probar_proximidad.py` y `analizar_proximidad.py`. |
+| **Resultado y conclusión** | Llegan a la LB a 20 s: C en 8 pares (5 de brecha 1 y 3 de brecha 2–3); V1 y V2 en 5, todos de brecha 2–3 y ninguno de brecha 1. Hay 3 rescates nuevos frente a C (500_237, 1000_377 y 1000_396, entre 0,4 y 3,4 s con V1), y juntas C y V1 llegan a 11 de 74. V2 resuelve los mismos pares que V1, pero más lento. **Conclusión:** se cumple justo la regla prefijada de seguir (al menos 3 rescates nuevos). La ventaja viene del modelo global de CP-SAT, que parte de una solución factible, y no del término de proximidad; complementa a la reparación solo en brecha 2–3 y requiere 8 workers y de 1 a 4 s. Es candidata a fase final multihilo después de la iterativa, sin pares nuevos para confirmarla. Detalle en `Proximidad/informe_proximidad.md`. |
+
+---
+
+*No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

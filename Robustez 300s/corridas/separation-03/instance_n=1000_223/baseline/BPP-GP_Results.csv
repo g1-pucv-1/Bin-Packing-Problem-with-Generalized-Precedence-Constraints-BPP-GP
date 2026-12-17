@@ -1,0 +1,2 @@
+instance_set,instance,n,time_limit_seconds,memory_limit_mb,status,opt,lower_bound,upper_bound,time_seconds,bbr_peak_memory_bytes,bbr_states_created
+separation-03/n_1000,instance_n=1000_223,1000,300,4096,OPTIMAL,1,221,221,85.9076759,3895764400,7525803

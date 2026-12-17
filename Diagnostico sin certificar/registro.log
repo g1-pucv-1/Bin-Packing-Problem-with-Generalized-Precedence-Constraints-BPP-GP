@@ -1,0 +1,106 @@
+52 casos
+INICIO evaluacion instance_n=500_146 separation-01 114..115
+INICIO evaluacion instance_n=500_278 separation-01 112..113
+INICIO evaluacion instance_n=500_279 separation-01 112..113
+FIN evaluacion instance_n=500_279 separation-01 clase A (precpack600) pp=OPTIMAL 85.7s
+INICIO evaluacion instance_n=500_289 separation-01 102..103
+FIN evaluacion instance_n=500_278 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 509.8s
+INICIO evaluacion instance_n=500_293 separation-01 110..111
+FIN evaluacion instance_n=500_289 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 488.2s
+INICIO evaluacion instance_n=750_280 separation-01 171..172
+FIN evaluacion instance_n=500_293 separation-01 clase A (precpack600) pp=OPTIMAL 85.4s
+INICIO evaluacion instance_n=750_281 separation-01 169..170
+FIN evaluacion instance_n=500_146 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.3s
+INICIO evaluacion instance_n=750_285 separation-01 168..169
+FIN evaluacion instance_n=750_281 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 478.2s
+INICIO evaluacion instance_n=750_286 separation-01 167..168
+FIN evaluacion instance_n=750_280 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 598.9s
+INICIO evaluacion instance_n=1000_94 separation-01 137..138
+FIN evaluacion instance_n=750_285 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 484.5s
+INICIO evaluacion instance_n=1000_130 separation-01 221..222
+FIN evaluacion instance_n=750_286 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 495.0s
+INICIO evaluacion instance_n=1000_132 separation-01 214..215
+FIN evaluacion instance_n=1000_94 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 525.8s
+INICIO evaluacion instance_n=1000_134 separation-01 215..216
+FIN evaluacion instance_n=1000_130 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 518.6s
+INICIO evaluacion instance_n=1000_135 separation-01 225..226
+FIN evaluacion instance_n=1000_134 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 504.9s
+INICIO evaluacion instance_n=1000_144 separation-01 217..218
+FIN evaluacion instance_n=1000_135 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 508.6s
+INICIO evaluacion instance_n=1000_148 separation-01 219..220
+FIN evaluacion instance_n=1000_132 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.5s
+INICIO evaluacion instance_n=1000_247 separation-01 138..139
+FIN evaluacion instance_n=1000_144 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 513.8s
+INICIO evaluacion instance_n=1000_385 separation-01 135..136
+FIN evaluacion instance_n=1000_148 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 516.4s
+INICIO evaluacion instance_n=1000_394 separation-01 138..139
+FIN evaluacion instance_n=1000_247 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.2s
+INICIO evaluacion instance_n=1000_443 separation-01 217..218
+FIN evaluacion instance_n=1000_443 separation-01 clase A (precpack600) pp=OPTIMAL 149.4s
+INICIO evaluacion instance_n=1000_445 separation-01 229..230
+FIN evaluacion instance_n=1000_394 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 601.3s
+INICIO evaluacion instance_n=500_315 separation-03 68..69
+FIN evaluacion instance_n=1000_385 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 831.6s
+INICIO evaluacion instance_n=500_319 separation-03 69..70
+FIN evaluacion instance_n=500_315 separation-03 clase A (precpack600) pp=OPTIMAL 181.4s
+INICIO evaluacion instance_n=500_321 separation-03 71..72
+FIN evaluacion instance_n=500_319 separation-03 clase A (precpack600) pp=OPTIMAL 246.4s
+INICIO evaluacion instance_n=500_324 separation-03 70..71
+FIN evaluacion instance_n=500_321 separation-03 clase A (vecindarios) pp=MEMORY_LIMIT 481.1s
+INICIO evaluacion instance_n=750_18 separation-03 102..103
+FIN evaluacion instance_n=500_324 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 514.9s
+INICIO evaluacion instance_n=750_208 separation-03 166..167
+FIN evaluacion instance_n=1000_445 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.1s
+INICIO evaluacion instance_n=750_370 separation-03 164..165
+FIN evaluacion instance_n=750_208 separation-03 clase A (vecindarios) pp=MEMORY_LIMIT 131.6s
+INICIO evaluacion instance_n=1000_75 separation-03 227..228
+FIN evaluacion instance_n=750_370 separation-03 clase A (precpack600) pp=OPTIMAL 111.4s
+INICIO evaluacion instance_n=1000_224 separation-03 226..227
+FIN evaluacion instance_n=750_18 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 425.8s
+INICIO evaluacion instance_n=1000_438 separation-03 221..222
+FIN evaluacion instance_n=1000_75 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 489.1s
+INICIO diseno instance_n=500_204 separation-01 117..118
+FIN evaluacion instance_n=1000_224 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 422.1s
+INICIO diseno instance_n=500_276 separation-01 116..117
+FIN evaluacion instance_n=1000_438 separation-03 clase A (precpack600) pp=OPTIMAL 406.2s
+INICIO diseno instance_n=500_280 separation-01 116..117
+FIN diseno instance_n=500_280 separation-01 clase A (precpack600) pp=OPTIMAL 77.8s
+INICIO diseno instance_n=500_287 separation-01 112..113
+FIN diseno instance_n=500_287 separation-01 clase A (precpack600) pp=OPTIMAL 130.0s
+INICIO diseno instance_n=750_82 separation-01 101..102
+FIN diseno instance_n=500_276 separation-01 clase A (precpack600) pp=OPTIMAL 450.5s
+INICIO diseno instance_n=750_93 separation-01 101..102
+FIN diseno instance_n=750_82 separation-01 clase A (precpack600) pp=OPTIMAL 200.3s
+INICIO diseno instance_n=750_282 separation-01 167..168
+FIN diseno instance_n=500_204 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 850.6s
+INICIO diseno instance_n=750_300 separation-01 165..166
+FIN diseno instance_n=750_93 separation-01 clase A (precpack600) pp=OPTIMAL 446.1s
+INICIO diseno instance_n=750_428 separation-01 163..164
+FIN diseno instance_n=750_300 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 478.5s
+INICIO diseno instance_n=750_442 separation-01 172..173
+FIN diseno instance_n=750_428 separation-01 clase A (precpack600) pp=OPTIMAL 485.4s
+INICIO diseno instance_n=1000_142 separation-01 220..221
+FIN diseno instance_n=750_282 separation-01 clase C (sin decidir) pp=TIME_LIMIT 917.3s
+INICIO diseno instance_n=1000_248 separation-01 138..139
+FIN diseno instance_n=1000_142 separation-01 clase C (sin decidir) pp=MEMORY_LIMIT 546.4s
+INICIO diseno instance_n=1000_278 separation-01 220..221
+FIN diseno instance_n=1000_278 separation-01 clase A (precpack600) pp=OPTIMAL 140.8s
+INICIO diseno instance_n=1000_427 separation-01 229..230
+FIN diseno instance_n=750_442 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.2s
+INICIO diseno instance_n=500_204 separation-03 117..118
+FIN diseno instance_n=1000_248 separation-01 clase C (sin decidir) pp=TIME_LIMIT 900.1s
+INICIO diseno instance_n=750_169 separation-03 104..105
+FIN diseno instance_n=1000_427 separation-01 clase A (precpack600) pp=OPTIMAL 233.0s
+INICIO diseno instance_n=750_358 separation-03 168..169
+FIN diseno instance_n=750_358 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 477.6s
+INICIO diseno instance_n=1000_61 separation-03 229..230
+FIN diseno instance_n=750_169 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 487.5s
+INICIO diseno instance_n=1000_129 separation-03 223..224
+FIN diseno instance_n=500_204 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 619.1s
+INICIO diseno instance_n=1000_169 separation-03 134..135
+FIN diseno instance_n=1000_129 separation-03 clase A (precpack600) pp=OPTIMAL 215.5s
+INICIO diseno instance_n=1000_447 separation-03 221..222
+FIN diseno instance_n=1000_447 separation-03 clase A (precpack600) pp=OPTIMAL 108.9s
+FIN diseno instance_n=1000_61 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 491.5s
+FIN diseno instance_n=1000_169 separation-03 clase C (sin decidir) pp=MEMORY_LIMIT 480.5s
+clases: Counter({('evaluacion', 'C'): 22, ('diseno', 'C'): 11, ('diseno', 'A'): 10, ('evaluacion', 'A'): 9})

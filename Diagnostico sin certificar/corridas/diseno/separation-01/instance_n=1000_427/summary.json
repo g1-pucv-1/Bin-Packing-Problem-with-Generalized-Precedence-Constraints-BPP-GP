@@ -1,0 +1,1 @@
+{"conjunto": "diseno", "n": 1000, "family": "separation-01", "instance": "instance_n=1000_427", "lower75": 229, "upper75": 230, "clase": "A", "metodo": "precpack600", "pp_status": "OPTIMAL", "pp_lower": 229, "pp_upper": 229, "pp_s": "233.0039081", "pp_peak_bytes": "674219640", "vecindarios_llamadas": 0, "completo_status": "", "segundos": 233.0}

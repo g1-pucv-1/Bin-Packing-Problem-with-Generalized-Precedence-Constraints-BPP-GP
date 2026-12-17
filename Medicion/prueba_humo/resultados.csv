@@ -1,0 +1,9 @@
+instance,n,family,arm,sample_rank,hook_ub,hook_lb,repair_ub,repair_s,attempts,statuses,lower,upper,status,solver_s,peak_bytes,wall_s,states,assignment
+instance_n=500_215,500,separation-01,baseline,2,,,,0,0,{},108,108,OPTIMAL,0.1676847,0,0.188,0,prueba_humo\corridas\separation-01\instance_n=500_215\baseline\solutions\separation-01\n_0500\instance_n=500_215.sol
+instance_n=500_215,500,separation-01,extra_init,2,,,,0,0,{},108,108,OPTIMAL,0.1704778,0,0.187,0,prueba_humo\corridas\separation-01\instance_n=500_215\extra_init\solutions\separation-01\n_0500\instance_n=500_215.sol
+instance_n=500_215,500,separation-01,guided,2,,,,0,0,{},108,108,OPTIMAL,0.1675228,0,0.188,0,prueba_humo\corridas\separation-01\instance_n=500_215\guided\solutions\separation-01\n_0500\instance_n=500_215.sol
+instance_n=500_215,500,separation-01,random,2,,,,0,0,{},108,108,OPTIMAL,0.1655119,0,0.203,0,prueba_humo\corridas\separation-01\instance_n=500_215\random\solutions\separation-01\n_0500\instance_n=500_215.sol
+instance_n=500_72,500,separation-03,baseline,1,,,,0,0,{},113,113,OPTIMAL,3.6720748,38803356,3.703,94481,prueba_humo\corridas\separation-03\instance_n=500_72\baseline\solutions\separation-03\n_0500\instance_n=500_72.sol
+instance_n=500_72,500,separation-03,extra_init,1,,,,0,0,{},113,113,OPTIMAL,4.4381847,38803356,4.469,94481,prueba_humo\corridas\separation-03\instance_n=500_72\extra_init\solutions\separation-03\n_0500\instance_n=500_72.sol
+instance_n=500_72,500,separation-03,guided,1,114,113,113,0.070069,1,"{""OPTIMAL"": 1}",113,113,OPTIMAL,3.0936912,0,3.125,0,prueba_humo\corridas\separation-03\instance_n=500_72\guided\solutions\separation-03\n_0500\instance_n=500_72.sol
+instance_n=500_72,500,separation-03,random,1,114,113,113,0.008587,2,"{""OPTIMAL"": 1, ""WINDOW_INFEASIBLE"": 1}",113,113,OPTIMAL,3.0274676,0,3.063,0,prueba_humo\corridas\separation-03\instance_n=500_72\random\solutions\separation-03\n_0500\instance_n=500_72.sol

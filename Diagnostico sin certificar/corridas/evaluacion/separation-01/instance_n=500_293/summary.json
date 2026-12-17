@@ -1,0 +1,1 @@
+{"conjunto": "evaluacion", "n": 500, "family": "separation-01", "instance": "instance_n=500_293", "lower75": 110, "upper75": 111, "clase": "A", "metodo": "precpack600", "pp_status": "OPTIMAL", "pp_lower": 110, "pp_upper": 110, "pp_s": "85.3170657", "pp_peak_bytes": "1334044292", "vecindarios_llamadas": 0, "completo_status": "", "segundos": 85.4}

@@ -1,0 +1,1 @@
+{"conjunto": "evaluacion", "n": 1000, "family": "separation-03", "instance": "instance_n=1000_75", "lower75": 227, "upper75": 228, "clase": "C", "metodo": "", "pp_status": "MEMORY_LIMIT", "pp_lower": 227, "pp_upper": 228, "pp_s": "189.0100565", "pp_peak_bytes": "4287573804", "vecindarios_llamadas": 192, "completo_status": "UNKNOWN", "segundos": 489.1}
