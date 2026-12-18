@@ -1,6 +1,6 @@
 # Plan de respuesta a las tres acciones de la revisión
 
-**Fecha:** 17-12-2026 · **Estado:** fase 1 completada el 17-12 (borrador _10, guía _7, presentación de avances y guion _3; tabla por familia en `Respuesta revision/tabla_familia.py` y `.csv`). Fases 2 a 5 pendientes.
+**Fecha:** 17-12-2026 · **Estado:** fase 1 completada el 17-12 (borrador _10, guía _7, presentación de avances y guion _3; tabla por familia en `Respuesta revision/tabla_familia.py` y `.csv`). Fase 2 completada el 18-12 (experimento 20; borrador _12, guía _9 y guion _4). La comprobación de Gurobi a 75 s de la fase 3 ya está hecha (Gurobi no se activa en esta población). Queda la fase 4, la prueba a 300 s con 24 GiB, que necesita otro equipo.
 
 ## Hechos comprobados antes de planificar
 
@@ -56,6 +56,11 @@ Recomiendo **(a)**; si no hay equipo, **(c)**, que es lo honesto.
 - **Costo:** 496 corridas a 75 s, con un techo serial de 10,3 h; con 4 procesos, **1,5–2,5 h**. Corre en este equipo.
 - **Riesgo:** reutiliza los pares de evaluación. Es aceptable porque el método no cambia y los controles se fijan antes de correr, pero se declara.
 
+**Resultado (18-12-2026, 744 corridas sin fallas; `Respuesta revision/Fase 2/informe_fase2.md`):**
+- **El guiado aporta:** la guiada vence a CP-SAT sobre el modelo completo, 120 frente a 102 (18–0, p Holm = 1,5e-5), y la iterativa vence a la iterativa aleatoria, 75 frente a 61 (14–0, p Holm = 2,4e-4).
+- **Un solo método:** con brecha 1, la iterativa certifica 121 y la guiada 120 (1–0, ΔRMST −0,51 s [−1,52; +0,01]). Se presenta la reparación iterativa guiada para brechas de 1 a 3.
+- **Reproducibilidad:** ningún par cambia de certificado al repetir el método. La familia 0–1 sigue sin efecto significativo.
+
 ## Acción 3. Reescribir la contribución y la tabla de resultados
 
 Una parte se puede hacer ya, sin experimentos; el resto, cuando estén los resultados de las acciones 1 y 2.
@@ -79,9 +84,9 @@ Una parte se puede hacer ya, sin experimentos; el resto, cuando estén los resul
 | Fase | Contenido | Duración | ¿Bloqueada? |
 |---|---|---|---|
 | **1** | Acción 3, parte "ahora" (borrador _10, guía _7, presentación y guion) | ~1 h de edición | No |
-| **2** | Acción 2: protocolo, prueba de humo y 496 corridas | **1,5–2,5 h** de cómputo | Necesita tu confirmación (> 15 min) |
+| **2** | Acción 2: protocolo, prueba de humo y 744 corridas (opción completa) | 1,75–2,25 h de cómputo | **Completada el 18-12** |
 | **3** | Acción 1, pasos 1.1–1.4 | 3–5 h en total | Necesita la licencia de Gurobi (paso 1.1, tuyo) y tu confirmación |
 | **4** | Acción 1, paso 1.5 | 8–15 h | Necesita decidir la memoria: (a), (b) o (c) |
-| **5** | Acción 3, parte final, con los resultados | ~1 h | Tras las fases 2–4 |
+| **5** | Acción 3, parte final, con los resultados | ~1 h | Hecha para las fases 2 y 3 (método único, controles y Gurobi en los documentos); falta incorporar la fase 4 |
 
 Las fases 1 y 2 se pueden hacer mientras consigues la licencia de Gurobi.

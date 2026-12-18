@@ -15,8 +15,9 @@ Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de 
 | Por familia | El efecto está en la familia 0–3 (brecha 1: 32–0); en la 0–1 no es significativo (4–0, p = 0,12) |
 | Alcance | 12,3 % de los pares de 500 a 1.000 ítems tienen brecha 1 a 3; con efecto demostrado, 9,3 % (familia 0–3) |
 | Resultados negativos | Brecha 4–6 sin efecto; más presupuesto de reparación no ayuda |
+| Controles (fase 2) | La guiada vence a CP-SAT sobre el modelo completo (18–0) y la iterativa a la iterativa aleatoria (14–0); con brecha 1 la iterativa iguala a la guiada (121 frente a 120), así que se presenta un solo método |
 | Gurobi | PrecPack solo lo usa con ≤ 100 ítems tras el preprocesamiento: en los 248 pares evaluados no se activa (comprobado en 20 pares) |
-| Pendiente | Controles que aíslan la idea (fase 2, protocolo en borrador) y prueba a 300 s con 24 GiB (requiere más memoria) |
+| Pendiente | Prueba a 300 s con 24 GiB (requiere un equipo con más memoria) |
 
 El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](Registro%20de%20experimentos%20BPP-GP.md), y la respuesta a la revisión en [`Plan de respuesta a la revisión.md`](Plan%20de%20respuesta%20a%20la%20revisi%C3%B3n.md).
 
@@ -35,7 +36,7 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Brecha 4-6/` | Diseño con brecha 4–6 (resultado negativo) |
 | `Robustez 300s/` | Prueba preliminar con 300 s y 4 GiB |
 | `Proximidad/` | Vecindario por proximidad (experimento 19) |
-| `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y protocolo de la fase 2 |
+| `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y controles de la fase 2 (protocolo, scripts, corridas e informe) |
 | `parche/` | Diff sobre PrecPack e1c4291 que agrega el punto de reparación |
 | `*.docx`, `*.pptx` | Últimas versiones del borrador, la guía de factibilidad, la guía de seguimiento, el guion y las presentaciones |
 

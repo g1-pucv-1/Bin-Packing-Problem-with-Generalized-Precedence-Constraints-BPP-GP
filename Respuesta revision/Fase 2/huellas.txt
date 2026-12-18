@@ -1,0 +1,12 @@
+58508dcb393b50a7a153ca517d4fa6b706b3174ee1b9a6c0cb2eb126e7795370 *PROTOCOLO.md
+b1468d254113bfe5ed2f86c0b39a9d1c428e2d888d2801971aa0cdbb50276dd0 *reparacion_fase2.py
+f31fb958c777ddb51295379c6150334f6e5b0ccb9631bf85a4a4dda359f09c38 *ejecutar_fase2.py
+a35723287744314151ec91f4106a8d6b15e4b09812c91e75570b1537be8c5a14 *analizar_fase2.py
+08921702095e1072ba7bd6aeace4e82e169dd6ebb306281df4343137698f5303 *../../Brecha 2-3/reparacion_iterativa.py
+c2b5683711721f1ed0abe4b0b7d2229ddb56168c6db0cf9ac085f4533004c04c *../../Prueba Piloto/piloto_otto.py
+999276019b944fb1ddcba1c0ee7b19ec95660047b53ef2d6cb933a9d89033947 *../../Medicion/evaluar_75.py
+3b149acf3e970eeb300cad39bb27c36168bed4d1a96f55ad0ac8067077b35033 *../../Cribado brecha 1/lista_evaluacion_brecha1.csv
+c603e01653c9348a8860c531cafe15c541de600ea0e66d07b675ac33de7b265f *../../Brecha 2-3/lista_evaluacion_brecha23.csv
+b1e59fd0251a0ebd12afb65b024a915eab2be485d00da5635182c198d07d3965 *../../Cribado brecha 1/resultados_evaluacion_brecha1.csv
+48ebde3a2faaa46cf8a214201be6e135d814838073f27bfa8ba1d6eabf8a22d8 *../../Brecha 2-3/resultados_evaluacion_brecha23.csv
+76c8bb55e37c7fa59b99b0859c3f9df4475d8a8bc1311877044ef8db51a565c3 *work/buildplain/precpack.exe

@@ -1,6 +1,6 @@
 # Protocolo de la fase 2: controles que aíslan la idea
 
-**Estado:** BORRADOR del 17-12-2026, sin congelar, sin scripts y sin corridas. Se congela al confirmar la ejecución.
+**Estado:** CONGELADO el 17-12-2026, opción completa (744 corridas), lanzada el 18-12-2026 con la confirmación del usuario. Scripts escritos, prueba de humo sin fallas y huellas en `huellas.txt`.
 
 Responde a la acción 2 de la revisión y a la última parte de la acción 3: si la variante iterativa equivale a la de un paso, se presenta un solo método.
 
@@ -79,9 +79,48 @@ Las estimaciones salen del tiempo de reloj medido en las evaluaciones: el brazo 
 
 **Opción reducida:** no volver a correr el método y usar las corridas de la evaluación. Son 496 corridas y **1,25–1,75 h**, pero pierde la comparación en la misma sesión y la medida de reproducibilidad.
 
-## Antes de lanzar
+## Implementación y prueba de humo (17-12-2026)
 
-1. Escribir `reparacion_fase2.py` (brazos global e iterativa aleatoria), `ejecutar_fase2.py` y `analizar_fase2.py`.
-2. Hacer una prueba de humo: 2 pares por evaluación y por brazo con 20 s, menos de 3 minutos.
-3. Congelar las huellas SHA-256 de las listas, los scripts y el binario (debe seguir siendo 76c8bb55…a565c3).
-4. Lanzar con tu confirmación.
+- **`reparacion_fase2.py`:**
+  - `reparar_global`: modelo con intervalos y `add_cumulative` para la capacidad, como en el sondeo del experimento 19;
+  - `iterativa_aleatoria`: usa `secuencia()` y `neighborhood(..., rng)` de los módulos existentes, sin copiarlos.
+- **`ejecutar_fase2.py`:** el mismo flujo que `Brecha 2-3/ejecutar_brecha23.py`. El rango de cada par es su `sample_rank` en la evaluación original.
+- **`analizar_fase2.py`:** se probó con datos sintéticos (los brazos de la evaluación copiados como si fueran nuevos) y reproduce las cifras conocidas. Esos archivos se borraron.
+- **Prueba de humo:** 2 pares por evaluación, los 3 brazos, 20 s, 12 corridas sin fallas (`prueba_humo/`). El brazo global aceptó una reparación (500_4, brecha 2, que llevó a la LB); la iterativa aleatoria, otra. No se reutiliza.
+
+## Comandos (se lanzan solo con confirmación)
+
+```
+python -I ejecutar_fase2.py --evaluacion brecha1  --work corridas_brecha1  --results resultados_fase2_brecha1.csv  --cores 0 2 4 6
+python -I ejecutar_fase2.py --evaluacion brecha23 --work corridas_brecha23 --results resultados_fase2_brecha23.csv --cores 0 2 4 6
+python -I analizar_fase2.py
+```
+
+## Resultados (18-12-2026)
+
+744 corridas, 0 fallas (453 de brecha 1 y 291 de brecha 2–3). Detalle en `informe_fase2.md` y `informe_fase2.csv`.
+
+**Lecturas prefijadas:**
+
+1. **¿El guiado aporta frente al modelo global de CP-SAT?** Sí.
+   - Brecha 1: 120 frente a 102 certificados, 18–0, p Holm = 1,5e-5, ΔRMST −11,0 s [−15,0; −7,3].
+   - Familia 0–3: 15–0, p Holm = 1,2e-4.
+2. **¿El guiado importa en brecha 2–3?** Sí. La iterativa le gana a la iterativa aleatoria: 75 frente a 61, 14–0, p Holm = 2,4e-4, ΔRMST −10,3 s [−15,3; −5,8].
+3. **¿Basta un solo método?** Sí, se cumple la regla. En brecha 1, la iterativa certifica 121 y la guiada 120: 1–0 en los decisivos y ΔRMST −0,51 s [−1,52; +0,01]. Desde ahora se usa la **iterativa** en las brechas 1 a 3.
+
+**Otros resultados:**
+
+- **Familia 0–1:** sigue sin efecto significativo frente a ningún control (4–0 frente al original, p Holm = 0,5).
+- **Reproducibilidad:** ningún par cambia de certificado respecto de las evaluaciones originales. En los pares certificados por ambas, la diferencia de tiempo tiene mediana 0,00 y 0,02 s.
+- **Brazo global:** aceptó 44 de 151 reparaciones en brecha 1 y 23 de 97 en brecha 2–3; en el resto CP-SAT terminó en UNKNOWN o INFEASIBLE. Gana un solo caso: 500_237, separación 03, el mismo que rescata la variante V1 del experimento 19.
+
+**Huellas SHA-256 de los resultados:**
+
+```
+f3008cbb0192184182406c5961176fa501e02740d532d5687681aa87ebc836bf  resultados_fase2_brecha1.csv
+c762578d375d7c45c57c4e85a605e79ba57f84513695371410167e50b631a2a6  resultados_fase2_brecha23.csv
+1cd00ed71ba550ae74f726e311d174a68c3a95dfc3f9137dab8b258743912d2c  informe_fase2.md
+82e2d51fca5782389f71fd0205255adb0b529fc9de85425bc9ee6f78d0cbce43  informe_fase2.csv
+```
+
+La línea de estado de este protocolo se editó después de congelarlo para anotar el lanzamiento, y esta sección se agregó después de correr. El resto del protocolo no cambió.
