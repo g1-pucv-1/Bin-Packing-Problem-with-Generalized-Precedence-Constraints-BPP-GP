@@ -1,0 +1,1 @@
+{"n": "500", "family": "separation-01", "instance": "instance_n=500_50", "banda": "10-29", "lb_init": "256", "ub_init": "284", "gap_init": "28", "status": "TIME_LIMIT", "lb1": 268, "ub1": 281, "s1": 20.0526457, "pico": 446633708, "reloj1": 20.1, "sol1": "prueba_humo\\corridas\\separation-01\\instance_n=500_50\\precpack\\solutions\\separation-01\\n_0500\\instance_n=500_50.sol"}

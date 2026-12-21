@@ -1,0 +1,3 @@
+n,family,instance,banda,lb_init,ub_init,gap_init,status,lb1,ub1,s1,pico,reloj1,sol1,estado2,ub2,s2,mejoras2
+500,separation-01,instance_n=500_50,10-29,256,284,28,TIME_LIMIT,268,281,20.0526457,446633708,20.1,prueba_humo\corridas\separation-01\instance_n=500_50\precpack\solutions\separation-01\n_0500\instance_n=500_50.sol,FEASIBLE,281,10.1,"[[0.369, 281]]"
+1000,separation-03,instance_n=1000_389,4-9,149,156,7,TIME_LIMIT,151,152,20.0335176,154699980,20.1,prueba_humo\corridas\separation-03\instance_n=1000_389\precpack\solutions\separation-03\n_1000\instance_n=1000_389.sol,OPTIMAL,151,7.9,"[[0.673, 152], [7.884, 151]]"

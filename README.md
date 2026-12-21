@@ -6,7 +6,7 @@ El BPP-GP pide asignar ítems a contenedores numerados de capacidad C, respetand
 
 Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de referencia para BPP-GP, un módulo de **reparación con CP-SAT**. Al terminar la inicialización, el módulo intenta construir una solución con una posición menos que la mejor conocida (UB − 1), liberando un vecindario elegido por el grafo de precedencias. Si la brecha entre cotas es de una posición, cada reparación exitosa certifica el óptimo de inmediato. Una variante iterativa repite la reparación para brechas de 2 y 3.
 
-## Estado (17-12-2026)
+## Estado (21-12-2026)
 
 | Resultado | Cifras |
 |---|---|
@@ -17,7 +17,9 @@ Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de 
 | Resultados negativos | Brecha 4–6 sin efecto; más presupuesto de reparación no ayuda |
 | Controles (fase 2) | La guiada vence a CP-SAT sobre el modelo completo (18–0) y la iterativa a la iterativa aleatoria (14–0); con brecha 1 la iterativa iguala a la guiada (121 frente a 120), así que se presenta un solo método |
 | Gurobi | PrecPack solo lo usa con ≤ 100 ítems tras el preprocesamiento: en los 248 pares evaluados no se activa (comprobado en 20 pares) |
-| Pendiente | Prueba a 300 s con 24 GiB (requiere un equipo con más memoria) |
+| Robustez 12 GiB | A 300 s con 12 GiB, de los 54 decisivos el original certifica 15 (adelanto), agota el tiempo en 33 y la memoria en 6; el método certifica los 54 en unos 3 s (resultado intermedio) |
+| Familia 0–1 (análisis A4 y exp. 22) | En 0–1 con brecha 1 hay que empaquetar casi sin holgura (mediana 0,16 posiciones) y las precedencias no orientan el vecindario; los vecindarios por capacidad suman como mucho 2 de 38 pares, así que no se integran |
+| Pendiente | Diagnóstico de brecha ≥ 4 (42 pares, protocolo congelado en `Diagnostico brecha 4+/`, unas 3 h; sin lanzar). La prueba con 24 GiB requiere un equipo con más memoria |
 
 El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](Registro%20de%20experimentos%20BPP-GP.md), y la respuesta a la revisión en [`Plan de respuesta a la revisión.md`](Plan%20de%20respuesta%20a%20la%20revisi%C3%B3n.md).
 
@@ -35,19 +37,135 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Brecha 2-3/` | Reparación iterativa: diseño, evaluación y más presupuesto |
 | `Brecha 4-6/` | Diseño con brecha 4–6 (resultado negativo) |
 | `Robustez 300s/` | Prueba preliminar con 300 s y 4 GiB |
+| `Robustez 12GiB/` | Fase 4: los 39 decisivos con 300 s y 12 GiB (exp. 21) |
+| `Familia 0-1/` | Análisis A4: por qué la familia 0–1 no responde, y criba de vecindarios por capacidad (experimento 22, resultado negativo) |
+| `Diagnostico brecha 4+/` | Diagnóstico de brecha ≥ 4: protocolo, scripts y prueba de humo (pendiente de lanzar) |
 | `Proximidad/` | Vecindario por proximidad (experimento 19) |
 | `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y controles de la fase 2 (protocolo, scripts, corridas e informe) |
 | `parche/` | Diff sobre PrecPack e1c4291 que agrega el punto de reparación |
-| `*.docx`, `*.pptx` | Últimas versiones del borrador, la guía de factibilidad, la guía de seguimiento, el guion y las presentaciones |
+| `*.docx`, `*.pptx` | Versión vigente de cada documento: borrador _13, guía de factibilidad _10, guía de seguimiento _3, guion _5 y dos presentaciones (`BPP-GP reparación CP-SAT en PrecPack.pptx`, diapositivas 1–3; `BPP-GP avances y resultados.pptx`, diapositivas 4–6). Al crear una versión nueva se elimina la anterior; las versiones previas quedan en el historial de git |
 
 Cada carpeta de experimento contiene su `PROTOCOLO.md` (congelado antes de correr, con huellas SHA-256), las listas de pares, los scripts, los CSV de resultados, los informes y las carpetas `corridas*` con la telemetría y las soluciones validadas de cada corrida.
 
 ## Reproducir
 
-1. Clonar PrecPack en la revisión `e1c4291` y aplicar el parche: `git apply parche/precpack_e1c4291_reparacion.patch`.
-2. Compilar en Release. Las evaluaciones usaron MinGW (WinLibs, GCC 16.2) sin Gurobi; con Visual Studio hace falta una pila de 8 MB (`/STACK:8388608`).
-3. Python 3.11 con OR-Tools 9.15.
-4. La reparación se activa con la variable de entorno `PRECPACK_PILOT_REPAIR_PIPE=1`: PrecPack imprime `REPAIR lb tiempo posiciones…` al terminar la inicialización y lee de vuelta `ub posiciones…` o `0`. Los scripts `ejecutar_*.py` de cada carpeta implementan el otro extremo.
-5. Las rutas a PrecPack y a sus instancias están fijadas en los scripts (`TRABAJO = ...`); ajustarlas al equipo local.
+La propuesta tiene dos partes: un **parche a PrecPack**, que abre un punto de reparación al terminar la inicialización, y los **scripts de Python**, que reciben la solución por ese punto, la reparan con CP-SAT y la devuelven. Los pasos siguientes reconstruyen el entorno de las evaluaciones y corren el método en un par, en unos minutos. Después se puede repetir cualquier experimento con los comandos de su `PROTOCOLO.md`.
 
-Las instancias Otto y los grafos BPP-GP se descargan del repositorio de PrecPack (`data/instances/otto`, `data/bpp-gp-graphs`). El preprint de PrecPack se cita y no se incluye.
+### 0. Requisitos
+
+| Componente | Versión usada | Nota |
+|---|---|---|
+| Sistema | Windows 11 (Ryzen 9 6900HX, 8 núcleos, 15,3 GB) | Los scripts también corren en Linux: fijan el núcleo con `os.sched_setaffinity`. En macOS esa llamada no existe |
+| Compilador | GCC 16.2 (WinLibs POSIX UCRT, `winget install BrechtSanders.WinLibs.POSIX.UCRT`) | Cualquier compilador C++20 sirve; con MSVC hay que agrandar la pila (ver el paso 1) |
+| CMake y Ninja | CMake ≥ 3.20 | PrecPack exige 3.20 |
+| Python | 3.11.9 | Solo hace falta un paquete externo: `ortools==9.15.6755` (instala numpy y protobuf) |
+| Gurobi | No | PrecPack solo lo usa con 100 ítems o menos tras el preprocesamiento, y ningún par evaluado baja de 500 (`Respuesta revision/NOTA_gurobi.md`) |
+| Memoria | 24 GiB de tope por proceso (`--memory-limit-mb 24576`) | Es un tope de PrecPack, no memoria reservada: a 75 s el pico máximo fue de 3,4 GiB. Las pruebas a 300 s sí la agotan (ver `Robustez 300s/` y `Robustez 12GiB/`) |
+
+### 1. Compilar PrecPack con el punto de reparación
+
+```powershell
+git clone https://github.com/Sunkanghong-Wang/PrecPack.git
+cd PrecPack
+git checkout e1c4291
+git apply <ruta a este repositorio>\parche\precpack_e1c4291_reparacion.patch
+cmake -S code -B buildplain -G Ninja -DCMAKE_BUILD_TYPE=Release -DPRECPACK_GUROBI=OFF -DPRECPACK_ENABLE_IPO=OFF "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--stack,67108864"
+cmake --build buildplain
+```
+
+- **Configuración:** es la del binario de las evaluaciones, `buildplain/precpack.exe`, con `-O3`, sin IPO, sin Gurobi y con una pila de 64 MB. Su SHA-256 es `76c8bb55…a565c3`. Otro compilador da otra huella, aunque el algoritmo es el mismo.
+- **Pruebas de PrecPack:** `buildplain/precpack_exactness_tests.exe` y `buildplain/precpack_interface_tests.exe` deben pasar.
+- **Con Visual Studio (MSVC):** usar `-DCMAKE_EXE_LINKER_FLAGS=/STACK:8388608`. Con la pila por defecto de 1 MB, PrecPack se cae en algunos pares (`0xC00000FD`).
+
+**Qué cambia el parche.** Solo agrega dos variables de entorno; sin ellas, PrecPack se comporta como el original:
+
+- **`PRECPACK_PILOT_REPAIR_PIPE=1`**, el punto de reparación. Se activa en BPP-GP cuando, al terminar la inicialización, la UB es mayor que la LB y quedan más de 0,1 s. Entonces PrecPack:
+  1. escribe en la salida estándar una línea `REPAIR <LB> <segundos restantes> <p_1> … <p_n>`, con la posición de cada ítem (numerada desde 1);
+  2. espera en la entrada estándar `0` (sin reparación) o `<UB nueva> <p_1> … <p_n>`;
+  3. valida la solución recibida (horizonte, capacidad y separaciones) y, si es correcta, la usa como incumbente antes de la búsqueda exacta.
+
+  La espera cuenta en el reloj de PrecPack, así que el tiempo hasta el certificado incluye la reparación.
+- **`PRECPACK_PILOT_EXTRA_INIT=1`**: suma 0,75 s a la inicialización. Es el brazo de control "inicialización ampliada".
+
+### 2. Preparar Python
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install ortools==9.15.6755
+```
+
+Los scripts se corren con `python -I` (modo aislado) para que no los afecten variables de entorno ni paquetes del usuario. En las evaluaciones, OR-Tools estaba instalado con `pip install --target <TRABAJO>\pydeps`, y los scripts agregan esa carpeta al `sys.path`. Con un entorno virtual no hace falta.
+
+### 3. Ajustar las rutas
+
+Los scripts buscan PrecPack en una carpeta de trabajo fijada en la constante `TRABAJO` (valor original: `C:/Users/ignac/Documents/Codex/2026-12-11/ne/work`). Se espera esta estructura:
+
+```
+<TRABAJO>/
+├── PrecPack/              # el repositorio clonado en el paso 1 (instancias en data/)
+├── buildplain/            # el binario compilado (precpack.exe)
+└── pydeps/                # opcional: OR-Tools instalado con --target
+```
+
+Hay dos formas de ajustarla:
+- **Recomendada:** crear esa estructura y cambiar `TRABAJO` en los scripts que se vayan a usar. Para listarlos, desde la raíz de este repositorio:
+
+  ```powershell
+  Select-String -Path *\*.py, *\*\*.py -Pattern '^TRABAJO = '
+  ```
+- **Sin editar:** los scripts que lanzan PrecPack (`ejecutar_*.py`, `cribar_brecha.py`) aceptan `--repo <PrecPack>` y `--exe <precpack.exe>`.
+
+Las instancias (Otto, `data/instances/otto`) y los grafos BPP-GP (`data/bpp-gp-graphs/separation-01` y `separation-03`) vienen con PrecPack. Un "par" es una instancia base con una de las dos familias de separaciones, 0–1 o 0–3.
+
+### 4. Prueba rápida: el método en un par (~1 min)
+
+Desde `Brecha 2-3/`, corre el primer par de la lista de diseño con los tres brazos (original, guiada de un paso e iterativa), a 75 s y en el núcleo 0:
+
+```powershell
+python -I ejecutar_brecha23.py --lista lista_diseno_brecha23.csv --work prueba --results prueba.csv --cores 0 --solo 1
+python -I analizar_certificacion.py prueba.csv --ref baseline
+```
+
+**Resultado esperado** (comprobado el 21-12-2026): `instance_n=500_15 separation-03`, con el punto de reparación en LB 69 y UB 72.
+
+| Brazo | Repara a | Certifica 69 en |
+|---|---|---|
+| Original (`baseline`) | — | ~25 s |
+| Guiada de un paso (`guided`) | 71 | ~23 s |
+| Iterativa (`iterativa`, el método actual) | 70, en 2 pasos | ~13 s |
+
+Los tiempos varían algo con el equipo. Cada corrida deja en `prueba/<familia>/<instancia>/<brazo>/` un `telemetry.json` y la solución validada:
+- `hook_lb` y `hook_ub`: las cotas en el punto de reparación;
+- `repair_ub`: la UB que devolvió la reparación;
+- `statuses`: el resultado de cada intento de CP-SAT;
+- `status` y `solver_s`: el estado final y el tiempo.
+
+**Dónde está el método:**
+- `Brecha 2-3/reparacion_iterativa.py` (`run_iterative`): la reparación iterativa guiada;
+- `Prueba Piloto/piloto_otto.py`: el vecindario guiado por precedencias (`candidate_deletions`, `neighborhood`) y el subproblema CP-SAT (`repair`);
+- `Medicion/evaluar_75.py` (`solve`): el otro extremo del punto de reparación.
+
+### 5. Repetir los experimentos
+
+Cada carpeta tiene su `PROTOCOLO.md`, con las reglas, las semillas, los comandos y las huellas SHA-256 de las listas y los scripts. Para comprobar que un archivo es el congelado, usar `Get-FileHash -Algorithm SHA256 <archivo>` y compararlo con el protocolo o con `huellas.txt`. Los ejecutores se pueden reanudar: si se interrumpen, se vuelve a lanzar el mismo comando y se saltan las corridas que ya tienen `telemetry.json`.
+
+| Experimento | Carpeta | Comandos principales | Duración aproximada |
+|---|---|---|---|
+| Cribado de 3.150 pares (exp. 8) | `Cribado brecha 1/` | `python -I cribar_brecha.py --todos --work corridas_cribado --results cribado_completo.csv --cores 0 2 4 6`; después `python -I seleccionar_brecha1.py` | 30 min |
+| Evaluación con brecha 1 (exp. 10) | `Cribado brecha 1/` | `python -I ..\Medicion\ejecutar_brazos.py --lista lista_evaluacion_brecha1.csv --work corridas_evaluacion --results resultados_evaluacion_brecha1.csv --cores 0 2 4 6`; después `python -I ..\Medicion\analizar_certificacion.py resultados_evaluacion_brecha1.csv --ref baseline` | 3–4 h |
+| Evaluación con brecha 2–3 (exp. 14) | `Brecha 2-3/` | `python -I ejecutar_brecha23.py --lista lista_evaluacion_brecha23.csv --work corridas_evaluacion --results resultados_evaluacion_brecha23.csv --cores 0 2 4 6`; después `analizar_certificacion.py` | 1,5–2 h |
+| Controles de la fase 2 (exp. 20) | `Respuesta revision/Fase 2/` | `python -I ejecutar_fase2.py --evaluacion brecha1 ...` y `--evaluacion brecha23 ...`; después `python -I analizar_fase2.py` | 4–5 h |
+| Robustez a 300 s (exp. 18 y 21) | `Robustez 300s/`, `Robustez 12GiB/` | los de cada `PROTOCOLO.md` (3 procesos con 4 GiB, o 1 proceso con 12 GiB) | 3–4 h cada uno |
+| Análisis por familia (A4) | `Familia 0-1/` | `python -I analizar_familia.py > informe_familia.md` (sin corridas) | 1 min |
+
+**Para que las cifras coincidan:**
+- **Núcleos:** usar núcleos físicos distintos (en un procesador con SMT, núcleos lógicos pares: `--cores 0 2 4 6`).
+- **Carga del equipo:** no correr otros procesos pesados al mismo tiempo.
+- **Variación esperable:** la inicialización de PrecPack depende del tiempo, así que en cerca del 3 % de los pares la brecha en el punto de reparación cambia en una posición entre corridas (exp. 7). Entre corridas idénticas, el tiempo varía con una mediana de 0,01 s y un máximo de 0,7 s.
+- **Análisis por intención de tratar:** vale la brecha medida en el cribado.
+
+### Datos no incluidos
+
+- **Instancias y grafos:** se descargan con PrecPack.
+- **Preprint de PrecPack:** se cita y no se incluye (`Fuentes/` está en `.gitignore`).
+- **Telemetría y soluciones:** las carpetas `corridas*` de cada experimento sí están en el repositorio, con la telemetría y las soluciones validadas de cada corrida.

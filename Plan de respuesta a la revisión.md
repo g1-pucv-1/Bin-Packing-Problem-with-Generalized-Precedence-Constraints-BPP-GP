@@ -1,6 +1,6 @@
 # Plan de respuesta a las tres acciones de la revisión
 
-**Fecha:** 17-12-2026 · **Estado:** fase 1 completada el 17-12 (borrador _10, guía _7, presentación de avances y guion _3; tabla por familia en `Respuesta revision/tabla_familia.py` y `.csv`). Fase 2 completada el 18-12 (experimento 20; borrador _12, guía _9 y guion _4). La comprobación de Gurobi a 75 s de la fase 3 ya está hecha (Gurobi no se activa en esta población). Queda la fase 4, la prueba a 300 s con 24 GiB, que necesita otro equipo.
+**Fecha:** 18-12-2026 · **Estado:** fase 1 completada el 17-12 (borrador _10, guía _7, presentación de avances y guion _3; tabla por familia en `Respuesta revision/tabla_familia.py` y `.csv`). Fase 2 completada el 18-12 (experimento 20; borrador _12, guía _9 y guion _4). La comprobación de Gurobi a 75 s de la fase 3 ya está hecha (Gurobi no se activa en esta población). La fase 4 se hizo el 18-12 en su opción (b), con 12 GiB y solo los decisivos (experimento 21): el original agota los 300 s en 33 de 54 decisivos, los certifica en 15 y agota la memoria en 6 (borrador _13, guía _10, guion _5 y diapositiva 6 actualizados). La versión con 24 GiB sigue pendiente de otro equipo.
 
 ## Hechos comprobados antes de planificar
 
@@ -86,7 +86,7 @@ Una parte se puede hacer ya, sin experimentos; el resto, cuando estén los resul
 | **1** | Acción 3, parte "ahora" (borrador _10, guía _7, presentación y guion) | ~1 h de edición | No |
 | **2** | Acción 2: protocolo, prueba de humo y 744 corridas (opción completa) | 1,75–2,25 h de cómputo | **Completada el 18-12** |
 | **3** | Acción 1, pasos 1.1–1.4 | 3–5 h en total | Necesita la licencia de Gurobi (paso 1.1, tuyo) y tu confirmación |
-| **4** | Acción 1, paso 1.5 | 8–15 h | Necesita decidir la memoria: (a), (b) o (c) |
-| **5** | Acción 3, parte final, con los resultados | ~1 h | Hecha para las fases 2 y 3 (método único, controles y Gurobi en los documentos); falta incorporar la fase 4 |
+| **4** | Acción 1, paso 1.5 | 2,5–3,25 h (39 corridas decisivas, 1 proceso) | Decidido el 18-12: opción (b), tope de 12 GiB, solo los decisivos. Protocolo congelado en `Robustez 12GiB/PROTOCOLO.md`. **Completada el 18-12 (exp. 21):** de 54 decisivos, el original certifica 15, agota 300 s en 33 y agota 12 GiB en 6 |
+| **5** | Acción 3, parte final, con los resultados | ~1 h | Hecha para las fases 2 y 3 (método único, controles y Gurobi en los documentos); también para la fase 4 (borrador _13, guía _10, guion _5 y diapositiva 6) |
 
 Las fases 1 y 2 se pueden hacer mientras consigues la licencia de Gurobi.

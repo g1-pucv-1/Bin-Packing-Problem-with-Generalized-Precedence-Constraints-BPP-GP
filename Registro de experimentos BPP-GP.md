@@ -231,6 +231,39 @@ El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
 | **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 75 s, 24 GiB y 4 procesos. CP-SAT 9.15 con random_seed 1; vecindario aleatorio con `random.Random(20261211 + rango)`. Holm sobre 4 controles; bootstrap por instancia base con 10.000 remuestreos (semilla 20261217). Scripts `ejecutar_fase2.py`, `reparacion_fase2.py` y `analizar_fase2.py`. |
 | **Resultado y conclusión** | **Brecha 1:** el método certifica 120; el modelo global, 102 (18–0, p Holm = 1,5e-5, ΔRMST −11,0 s); la reparación aleatoria, 104 (16–0). **Brecha 2–3:** la iterativa certifica 75; la iterativa aleatoria, 61 (14–0, p Holm = 2,4e-4); el modelo global, 59 (17–1). La única pérdida es 500_237, el mismo par que rescata V1 en el experimento 19. **Un solo método:** en brecha 1, la iterativa certifica 121 y la guiada 120 (1–0, ΔRMST −0,51 s [−1,52; +0,01]), así que se cumple la regla. **Reproducibilidad:** 0 pares cambian de certificado. La familia 0–1 sigue sin efecto significativo (p Holm = 0,5). **Conclusión:** la ventaja viene del vecindario guiado, porque le gana tanto a CP-SAT sobre el modelo completo como a la misma iterativa con vecindarios aleatorios. Desde ahora se presenta un único método, la reparación iterativa guiada, para las brechas 1 a 3. |
 
+## Experimento 21. Robustez a 300 s con 12 GiB (fase 4 de la respuesta a la revisión)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Viernes 18 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si los decisivos en que el original agotó la memoria en el experimento 18 se resuelven con más memoria. Opción (b) del plan: un proceso, tope de 12 GiB, solo los decisivos. Protocolo congelado (`Robustez 12GiB/PROTOCOLO.md`). |
+| **Datos o instancias** | Los 39 decisivos en que el original terminó en MEMORY_LIMIT con 4 GiB (27 de brecha 1 y 12 de brecha 2–3). 39 corridas del original, 0 fallas, 3,15 h. Las corridas del método se reutilizan del experimento 18. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 300 s, 12 GiB, 1 proceso fijado al núcleo 0. Scripts `ejecutar_12gib.py` y `analizar_12gib.py`. |
+| **Resultado y conclusión** | De las 39: 30 TIME_LIMIT, 3 OPTIMAL (115–265 s) y 6 MEMORY_LIMIT; pico mediano 9,5 GiB. En los 54 decisivos: el original certifica 15 (adelanto: 10 de brecha 1 y 5 de brecha 2–3), agota los 300 s en 33 (23 y 10) y se queda sin memoria en 6 (3 y 3). El método certifica los 54 en unos 3 s. **Conclusión:** con más memoria, la falta de memoria del original se convierte casi siempre en falta de tiempo. En 33 de 54 decisivos el método certifica casos que el original no resuelve con 300 s y 12 GiB; resultado intermedio, porque la referencia es 24 GiB. |
+
+## Análisis A4. Por qué la familia 0–1 no responde (sin corridas nuevas)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Análisis posterior, no confirmatorio: por qué la reparación casi no tiene efecto en la familia 0–1. Se midió la estructura de los 3.150 pares del cribado (cota de capacidad ⌈Σw/C⌉, cota de camino con los pesos t_ij y holgura en la LB) y se cruzó con la telemetría de la guiada con brecha 1 y con el diagnóstico de los pares sin certificar. |
+| **Datos o instancias** | Cribado completo (3.150 pares), evaluación (151) y diseño (92) con brecha 1, diagnóstico de 52 pares; instancias Otto y grafos BPP-GP de PrecPack. Script `Familia 0-1/analizar_familia.py`, 42 s. |
+| **Semilla y versión** | Sin aleatoriedad. Datos de PrecPack e1c4291 ya registrados. Huellas: `analizar_familia.py` b44041ab…, `estructura_pares.csv` b5158c6e…, `informe_familia.md` 23213f96…. |
+| **Resultado y conclusión** | En 0–1 con brecha 1, la LB es siempre la cota de capacidad y la holgura mediana es de 0,16 posiciones (0,56 en 0–3). La mitad de los arcos tiene separación 0 y los vecindarios nunca fallan por ventana (0 % frente a 69 % en 0–3). El 87 % de los intentos termina en INFEASIBLE y la reparación se acepta en el 18 % de los pares (53 % en 0–3), aunque en 11 de los 35 sin certificar existe la solución. Con la misma holgura, 0–1 sigue aceptando menos. La brecha en 0–1 es bimodal: 0 o 1, o bien 4 o más (mediana 28); casi no hay brecha 2–3. **Conclusión:** en 0–1 el obstáculo es empaquetar casi sin holgura, y un vecindario local guiado por precedencias no captura ese reacomodo. Una variante para 0–1 tendría que elegir el vecindario por capacidad o usar un modelo de empaquetado más global. Detalle en `Familia 0-1/informe_familia.md`. |
+
+## Experimento 22. Vecindarios por capacidad para la familia 0–1 (criba de diseño)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Seguimiento del análisis A4: si elegir el vecindario por capacidad, en lugar de por precedencias, permite reparar los pares 0–1 con brecha 1. Criba fuera de PrecPack sobre los incumbentes del punto de reparación, sin protocolo congelado (decide si vale la pena una prueba integrada). |
+| **Datos o instancias** | Los 38 pares 0–1 del diseño con brecha 1 (incumbentes capturados de nuevo con PrecPack). La evaluación no se tocó. 38 × (5 brazos × 2 presupuestos + 2 × 2) corridas, unos 12 min en 4 procesos. |
+| **Semilla y versión** | PrecPack e1c4291 hasta el punto de reparación; CP-SAT 9.15, 1 worker, random_seed 1; brazo azar con `random.Random(20261221 + número de instancia)`. Scripts `capturar_incumbentes.py`, `vecindario_capacidad.py` y `probar_capacidad.py` en `Familia 0-1/`. |
+| **Resultado y conclusión** | Llegan a la LB a 0,75 s: iterativa 8 (igual que en la prueba integrada), huecos 10 (2–0), mixto 9, azar 7, bloque contiguo 4; a 5 s, huecos y mixto 10; bloque sin tope por llamada, 8 a 20 s. Todas juntas: 12 de 38. Los vecindarios por espacio libre fallan por capacidad (66 % CAPACITY_INFEASIBLE): las precedencias con ítems fijos cercanos encierran a los ítems de la posición eliminada. Los bloques contiguos de hasta 320 ítems se prueban infactibles (92 %). **Conclusión:** en 0–1 la solución en la LB requiere un reacomodo global que no cabe en un vecindario local. La ganancia (+2 de 38) no justifica una prueba integrada; la limitación queda documentada con su mecanismo. Detalle en `Familia 0-1/informe_diseno_capacidad.md`. |
+
 ---
 
 *No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

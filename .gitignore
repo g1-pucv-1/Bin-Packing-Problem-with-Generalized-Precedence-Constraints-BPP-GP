@@ -8,11 +8,12 @@ Fuentes/*.pdf
 # Archivos temporales de Office
 ~$*
 
-# Versiones antiguas de los documentos (la historia sigue en git desde aquí)
-Borrador BPP-GP reparación CP-SAT en PrecPack_[3-9].docx
-Borrador BPP-GP reparación CP-SAT en PrecPack_1[01].docx
+# Versiones antiguas de los documentos: se eliminan al crear una nueva
+# (la historia queda en git). Si alguna queda en la raíz, no se sube:
+Borrador BPP-GP reparación CP-SAT en PrecPack_[1-9].docx
+Borrador BPP-GP reparación CP-SAT en PrecPack_1[0-2].docx
 Guía de factibilidad BPP-GP revisada.docx
-Guía de factibilidad BPP-GP revisada_[2-8].docx
+Guía de factibilidad BPP-GP revisada_[1-9].docx
 Guion y conceptos BPP-GP.docx
-Guion y conceptos BPP-GP_[23].docx
+Guion y conceptos BPP-GP_[1-4].docx
 Guía de seguimiento BPP-GP.docx

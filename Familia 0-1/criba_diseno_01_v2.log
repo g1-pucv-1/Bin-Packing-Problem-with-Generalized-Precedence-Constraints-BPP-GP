@@ -1,0 +1,41 @@
+38 casos con brecha 1
+instance_n=1000_160 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 1, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 1}
+instance_n=1000_146 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 1, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 1}
+instance_n=1000_142 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 1, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=1000_281 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_128 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 1, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 1}
+instance_n=1000_248 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=1000_278 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_131 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_149 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_235 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 1, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 1}
+instance_n=1000_427 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_204 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_299 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 0, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 0}
+instance_n=500_280 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_276 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_128 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 1, 'bloque@0.75': 0, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 1, 'bloque@5.0': 1}
+instance_n=500_287 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_428 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=500_433 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_130 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 1, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 1, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_132 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_133 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 1, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 1, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_134 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_137 separation-01 {'iterativa@0.75': 1, 'huecos@0.75': 1, 'mixto@0.75': 1, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 1, 'huecos@5.0': 1, 'mixto@5.0': 1, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_143 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_145 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_146 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_150 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_282 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 1, 'mixto@0.75': 0, 'azar@0.75': 1, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 1, 'mixto@5.0': 0, 'azar@5.0': 1, 'bloque@5.0': 0}
+instance_n=750_428 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_300 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_435 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_437 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_442 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_443 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_445 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_82 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+instance_n=750_93 separation-01 {'iterativa@0.75': 0, 'huecos@0.75': 0, 'mixto@0.75': 0, 'azar@0.75': 0, 'bloque@0.75': 0, 'iterativa@5.0': 0, 'huecos@5.0': 0, 'mixto@5.0': 0, 'azar@5.0': 0, 'bloque@5.0': 0}
+presupuesto 0.75 s: {'iterativa': 8, 'huecos': 10, 'mixto': 9, 'azar': 7, 'bloque': 4} de 38
+presupuesto 5.0 s: {'iterativa': 8, 'huecos': 10, 'mixto': 10, 'azar': 7, 'bloque': 5} de 38
