@@ -1,0 +1,1 @@
+{"instance": "instance_n=750_196", "n": 750, "family": "separation-01", "arm": "baseline", "hook_lb": null, "hook_ub": null, "heur_ub": null, "heur_s": null, "lower": 391, "upper": 403, "status": "TIME_LIMIT", "solver_s": 75.0762206, "peak_bytes": 982774840}

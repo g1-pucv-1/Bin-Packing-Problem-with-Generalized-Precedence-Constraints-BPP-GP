@@ -1,0 +1,1 @@
+{"n": 1000, "family": "separation-03", "instance": "instance_n=1000_378", "banda": "10+", "lb": 137, "ub": 148, "hook_s": 3.188, "orden": "GR-R", "G_ub": 144, "G_estado": "FEASIBLE", "G_s": 5.01, "G_tray": "[[1.96, 144]]", "GR_ub": 144, "GR_s": 6.77, "GR_pasos": 0, "R_ub": 146, "R_s": 3.36, "R_pasos": 2, "estado": "OK"}

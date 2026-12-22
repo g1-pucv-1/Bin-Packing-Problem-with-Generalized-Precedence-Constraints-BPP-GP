@@ -1,0 +1,9 @@
+n,family,instance,lb_init,ub_init,gap_init,hook_s,final_status
+250,separation-03,instance_n=250_1,41,41,0,0.047,OPTIMAL
+250,separation-03,instance_n=250_2,41,43,2,3.046,
+250,separation-03,instance_n=250_3,39,39,0,0.062,OPTIMAL
+250,separation-03,instance_n=250_4,35,37,2,3.031,
+250,separation-03,instance_n=250_5,47,47,0,0.063,OPTIMAL
+250,separation-03,instance_n=250_6,44,44,0,0.063,OPTIMAL
+250,separation-03,instance_n=250_7,43,43,0,0.078,OPTIMAL
+250,separation-03,instance_n=250_8,41,41,0,0.203,OPTIMAL

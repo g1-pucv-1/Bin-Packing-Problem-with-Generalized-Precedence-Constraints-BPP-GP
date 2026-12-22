@@ -1,0 +1,9 @@
+n,family,instance,banda,lb,ub,hook_s,orden,G_ub,G_estado,G_s,G_tray,GR_ub,GR_s,GR_pasos,R_ub,R_s,R_pasos,estado
+1000,separation-03,instance_n=1000_100,10+,137,154,3.047,GR-R,139,FEASIBLE,5.01,"[[1.9, 139]]",139,7.42,0,145,7.51,9,OK
+1000,separation-03,instance_n=1000_133,10+,226,239,3.125,R-GR,230,FEASIBLE,5.01,"[[2.22, 230]]",230,20.0,0,229,20.0,10,OK
+1000,separation-03,instance_n=1000_381,10+,147,159,3.047,R-GR,157,FEASIBLE,5.01,"[[1.71, 157]]",157,14.06,0,157,4.62,2,OK
+1000,separation-03,instance_n=1000_127,4-9,221,228,3.047,R-GR,226,FEASIBLE,5.01,"[[2.29, 226]]",224,20.0,2,222,20.0,6,OK
+500,separation-03,instance_n=500_140,4-9,114,122,3.015,GR-R,122,UNKNOWN,5.01,[],118,20.0,4,118,17.45,4,OK
+750,separation-03,instance_n=750_145,4-9,170,178,3.046,R-GR,178,FEASIBLE,5.01,"[[0.9, 178]]",176,20.01,2,175,20.0,3,OK
+750,separation-03,instance_n=750_229,4-9,110,118,3.047,GR-R,110,OPTIMAL,0.83,"[[0.82, 110]]",110,0.83,0,113,1.38,5,OK
+750,separation-03,instance_n=750_249,4-9,112,119,3.046,R-GR,112,OPTIMAL,0.81,"[[0.81, 112]]",112,0.81,0,113,0.92,6,OK

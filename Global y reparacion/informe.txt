@@ -1,0 +1,8 @@
+Total: 40 pares | llegan a la LB: R 0, G 9, GR 9 | solo GR 9, solo R 0, p=0.00391
+   brecha mediana: inicial 9.5 R 4.0 G 5.0 GR 3.5 | GR<R 16 GR>R 8 | reparacion mejora a G 20
+4-9: 20 pares | llegan a la LB: R 0, G 6, GR 6 | solo GR 6, solo R 0, p=0.0312
+   brecha mediana: inicial 8.0 R 3.0 G 5.0 GR 3.0 | GR<R 7 GR>R 6 | reparacion mejora a G 10
+10+: 20 pares | llegan a la LB: R 0, G 3, GR 3 | solo GR 3, solo R 0, p=0.25
+   brecha mediana: inicial 11.5 R 5.5 G 6.5 GR 4.0 | GR<R 9 GR>R 2 | reparacion mejora a G 10
+excluidos (sin punto de reparacion): 0
+LECTURA: SEGUIR

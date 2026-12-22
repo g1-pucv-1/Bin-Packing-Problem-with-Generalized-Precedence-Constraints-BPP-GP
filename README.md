@@ -19,7 +19,8 @@ Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de 
 | Gurobi | PrecPack solo lo usa con ≤ 100 ítems tras el preprocesamiento: en los 248 pares evaluados no se activa (comprobado en 20 pares) |
 | Robustez 12 GiB | A 300 s con 12 GiB, de los 54 decisivos el original certifica 15 (adelanto), agota el tiempo en 33 y la memoria en 6; el método certifica los 54 en unos 3 s (resultado intermedio) |
 | Familia 0–1 (análisis A4 y exp. 22) | En 0–1 con brecha 1 hay que empaquetar casi sin holgura (mediana 0,16 posiciones) y las precedencias no orientan el vecindario; los vecindarios por capacidad suman como mucho 2 de 38 pares, así que no se integran |
-| Pendiente | Diagnóstico de brecha ≥ 4 (42 pares, protocolo congelado en `Diagnostico brecha 4+/`, unas 3 h; sin lanzar). La prueba con 24 GiB requiere un equipo con más memoria |
+| Brecha ≥ 4 (exp. 26) | Lectura prefijada mixta: la LB cierra cerca de 1/5 de la brecha y la UB cerca de la mitad. Hay dos regímenes: el habitual (brecha 4–9) lo certifica casi entero PrecPack; el de ítems grandes (la mitad mayores que C/2, el 39 % de los pares) queda abierto y necesita ambas cotas |
+| Pendiente | La prueba con 24 GiB requiere un equipo con más memoria |
 
 El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](Registro%20de%20experimentos%20BPP-GP.md), y la respuesta a la revisión en [`Plan de respuesta a la revisión.md`](Plan%20de%20respuesta%20a%20la%20revisi%C3%B3n.md).
 
@@ -39,11 +40,17 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Robustez 300s/` | Prueba preliminar con 300 s y 4 GiB |
 | `Robustez 12GiB/` | Fase 4: los 39 decisivos con 300 s y 12 GiB (exp. 21) |
 | `Familia 0-1/` | Análisis A4: por qué la familia 0–1 no responde, y criba de vecindarios por capacidad (experimento 22, resultado negativo) |
-| `Diagnostico brecha 4+/` | Diagnóstico de brecha ≥ 4: protocolo, scripts y prueba de humo (pendiente de lanzar) |
+| `Diagnostico brecha 4+/` | Diagnóstico de brecha ≥ 4 (experimento 26): protocolo, scripts, corridas, informe prefijado y análisis complementario |
+| `Propuestas nuevas/emparejamiento/` | Cota por emparejamiento y búsqueda en haz para ítems grandes (experimento 27, exploratorio) |
+| `Global y reparacion/` | CP-SAT global antes de la reparación en brecha ≥ 4 (experimento 28): protocolo, scripts e informe |
+| `Global integrado/` | CP-SAT global integrado en PrecPack, 86 pares nuevos (experimento 29): protocolo, scripts, corridas e informes |
+| `Mecanismo CP-SAT/` | Por qué funcionaba CP-SAT global: una regla de lista lo iguala (experimento 30) |
+| `Regla y reparacion/` | Reparación desde la solución de la regla de lista: resultado negativo (experimento 31) |
+| `Comparacion con regla/` | Reparación frente a PrecPack con la regla de lista: la ventaja se sostiene (experimento 32) |
 | `Proximidad/` | Vecindario por proximidad (experimento 19) |
 | `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y controles de la fase 2 (protocolo, scripts, corridas e informe) |
 | `parche/` | Diff sobre PrecPack e1c4291 que agrega el punto de reparación |
-| `*.docx`, `*.pptx` | Versión vigente de cada documento: borrador _13, guía de factibilidad _10, guía de seguimiento _3, guion _5 y dos presentaciones (`BPP-GP reparación CP-SAT en PrecPack.pptx`, diapositivas 1–3; `BPP-GP avances y resultados.pptx`, diapositivas 4–6). Al crear una versión nueva se elimina la anterior; las versiones previas quedan en el historial de git |
+| `*.docx`, `*.pptx` | Versión vigente de cada documento: borrador _15, guía de factibilidad _12, guía de seguimiento _5, guion _5 y dos presentaciones (`BPP-GP reparación CP-SAT en PrecPack.pptx`, diapositivas 1–3; `BPP-GP avances y resultados.pptx`, diapositivas 4–6). Al crear una versión nueva se elimina la anterior; las versiones previas quedan en el historial de git |
 
 Cada carpeta de experimento contiene su `PROTOCOLO.md` (congelado antes de correr, con huellas SHA-256), las listas de pares, los scripts, los CSV de resultados, los informes y las carpetas `corridas*` con la telemetría y las soluciones validadas de cada corrida.
 

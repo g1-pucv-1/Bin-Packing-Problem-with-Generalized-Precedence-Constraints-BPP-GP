@@ -1,0 +1,1 @@
+{"n": "750", "family": "separation-03", "instance": "instance_n=750_229", "banda": "4-9", "lb_init": "110", "ub_init": "118", "gap_init": "8", "status": "MEMORY_LIMIT", "lb1": 110, "ub1": 118, "s1": 379.9592156, "pico": 4289084164, "reloj1": 380.0, "sol1": "corridas\\separation-03\\instance_n=750_229\\precpack\\solutions\\separation-03\\n_0750\\instance_n=750_229.sol"}

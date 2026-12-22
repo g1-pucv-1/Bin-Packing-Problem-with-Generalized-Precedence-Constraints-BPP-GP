@@ -1,6 +1,6 @@
 # Protocolo: diagnóstico de brecha ≥ 4
 
-**Estado:** CONGELADO el 21-12-2026, **pendiente de lanzar** (requiere la confirmación del usuario: dura más de 15 min).
+**Estado:** CONGELADO el 21-12-2026; corrido por el usuario el 21-12-2026 (resultados al final).
 
 ## Pregunta
 
@@ -80,3 +80,24 @@ python -I analizar.py > informe.md
 ```
 
 Se puede reanudar: cada par guarda `etapa1.json` y `etapa2.json`.
+
+## Resultados (21-12-2026)
+
+Corrida con los comandos de arriba y un solo registro (`registro.log`): 42 pares sin fallas en ambas etapas. Las huellas de `huellas.txt` coinciden. Estados de la etapa 1: 16 OPTIMAL, 22 MEMORY_LIMIT y 4 TIME_LIMIT.
+
+- **Lectura prefijada:**
+  - **0–1: MIXTO.** Cierre mediano por la LB 0,24 y por la UB 0,46; la UB domina en 15 de 21 pares.
+  - **0–3: MIXTO.** Cierre por la LB 0,17 y por la UB 0,48; la UB domina en 18 de 21 pares.
+- **Banda 4–9:** certifican los 14 pares. En 0–3 el óptimo es la LB inicial en 4 de 7.
+- **Bandas 10–29 y ≥30:** certifican 3 de 28.
+- **CP-SAT global (etapa 2):** mejora la UB en 4 pares. En 750_229 (0–3) llega al óptimo 110 = LB0 en 1 s, cuando PrecPack seguía en 118.
+- **Análisis complementario (posterior, `informe_complementario.md`):** la brecha ≥ 4 mezcla dos regímenes.
+  - **Habitual**, con 4,5–7 ítems por posición: 16 de 17 certifican.
+  - **Ítems grandes**, con la mitad de los ítems mayores que C/2, 2 ítems por posición y LB0 ≈ número de ítems grandes: 1 de 25 certifica y 20 agotan la memoria. Este régimen es el 39 % de los 3.150 pares y casi toda la brecha ≥ 10.
+
+Huellas (SHA-256):
+- `resultados.csv` 27d12f164cd519d7…
+- `informe.md` e7e54707f821c8da…
+- `registro.log` 414c4ef1eea6edcc…
+- `analisis_complementario.py` 310d291ebf4f2b09…
+- `informe_complementario.md` d4d166715b19c22a…

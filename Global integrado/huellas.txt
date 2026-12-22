@@ -1,0 +1,12 @@
+42b9a88408b86644ab0e6a8876dfce1d63f76b849fddfbfb8343e848f631172a *PROTOCOLO.md
+dfc2aaca553e4850afc84d85dbbe541b1c10084d1fc2c14c68e891d241b8c286 *lista.csv
+5d5a6650f6f589b2937362ce6903f9419f232953eaf145e613af8f5af06f728b *seleccionar.py
+603db850f9448d88e6c528a1df6f123b2828685bcf930cbd0ce66df74ef7543d *ejecutar.py
+f3f3072217ba4d95fe6afce4803d2749aef45e79144265b243edfd562540162b *analizar.py
+fa2d2f55cb1b3be5120c5ad03e62a8d51a8a295becd640ef285cfec778b50abb *../Global y reparacion/metodo.py
+6d60666a6fa7479f79b5a3550ec291b3a420e5d378f715eec77cf05e2e6516ff *../Propuestas nuevas/emparejamiento/haz.exe
+a3f817a06f572380599f4b780f216876882271c788e30587d18c3d3946e7047b *../Propuestas nuevas/emparejamiento/haz.cpp
+f31fb958c777ddb51295379c6150334f6e5b0ccb9631bf85a4a4dda359f09c38 *../Respuesta revision/Fase 2/ejecutar_fase2.py
+a35723287744314151ec91f4106a8d6b15e4b09812c91e75570b1537be8c5a14 *../Respuesta revision/Fase 2/analizar_fase2.py
+f20b9888ec9a611b1dc1c2c643aafc78e85625d18600cfdc4c7de67a48759e19 *../Fase B seguimiento/ejecutar_b3.py
+76c8bb55e37c7fa59b99b0859c3f9df4475d8a8bc1311877044ef8db51a565c3 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildplain/precpack.exe

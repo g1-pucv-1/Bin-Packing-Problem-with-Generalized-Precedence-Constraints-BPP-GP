@@ -1,0 +1,7 @@
+pares 102 {'camino': 23, 'capacidad': 79} {1: 20, 2: 34, 3: 48}
+total 102 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 4, 'g5': 6, 'a5': 5} | solo guiada/solo azar 5 s: 0 0
+camino 23 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 1, 'g5': 1, 'a5': 0} | solo guiada/solo azar 5 s: 0 0
+capacidad 79 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 3, 'g5': 5, 'a5': 5} | solo guiada/solo azar 5 s: 0 0
+1 20 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 0, 'g5': 0, 'a5': 0} | solo guiada/solo azar 5 s: 0 0
+2 34 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 2, 'g5': 2, 'a5': 1} | solo guiada/solo azar 5 s: 0 0
+3 48 | llegan a la LB: {'g075': 0, 'g5': 0, 'a5': 0} | mejoran la regla: {'g075': 2, 'g5': 4, 'a5': 4} | solo guiada/solo azar 5 s: 0 0

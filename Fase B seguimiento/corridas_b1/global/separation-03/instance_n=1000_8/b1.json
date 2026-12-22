@@ -1,0 +1,1 @@
+{"evaluacion": "brecha1", "n": 1000, "family": "separation-03", "instance": "instance_n=1000_8", "gana_fase2": "metodo", "hook_lb_fase2": 138, "hook_ub_fase2": 139, "lb": 138, "ub": 141, "mismo_incumbente": false, "estado": "UNKNOWN:1", "llega_lb": false, "t_lb": "", "segundos": 20.006, "lb_0.75s": false, "lb_5.0s": false, "lb_20.0s": false}

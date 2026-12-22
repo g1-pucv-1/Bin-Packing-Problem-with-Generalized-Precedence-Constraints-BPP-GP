@@ -1,0 +1,17 @@
+623245ba215fc247f594e1f7c648aba6c7d275bcc4c11366278726defaaddfa9 *PROTOCOLO.md
+628f29c777b979aaf269d725f932a22d5ff0687ead1d438572a50258428c02c4 *lista.csv
+ee1e6badfd12b8a7c954b1ed45c2e2cbe4b81549e48d23f786f01176848ea67e *seleccionar.py
+f2a1beac6b02e6190d2e311d044e9a3a5de5da6c93ffcba414e3b8f8ad9bb457 *ejecutar.py
+fbc119e0892e416a020a6b57e67ed56e448e97cd846ba17d547a514430a3f809 *analizar.py
+fab9db4f6fe0ce4ed31ca69e13e2d8734eb2c2f9311ff5290510b27ad89d00e5 *../Regla y reparacion/probar.py
+97ec65443d6cde709e49c2bf222766f943baf00fd70a4e8fa281fc87efb70b8d *../Mecanismo CP-SAT/lista.py
+4e02a4a6b5df16db48c7b12d03bdad569b9c62128791cd08bcd2cdc3c2254acd *../Mecanismo CP-SAT/base.py
+08921702095e1072ba7bd6aeace4e82e169dd6ebb306281df4343137698f5303 *../Brecha 2-3/reparacion_iterativa.py
+c2b5683711721f1ed0abe4b0b7d2229ddb56168c6db0cf9ac085f4533004c04c *../Prueba Piloto/piloto_otto.py
+f31fb958c777ddb51295379c6150334f6e5b0ccb9631bf85a4a4dda359f09c38 *../Respuesta revision/Fase 2/ejecutar_fase2.py
+a35723287744314151ec91f4106a8d6b15e4b09812c91e75570b1537be8c5a14 *../Respuesta revision/Fase 2/analizar_fase2.py
+f3008cbb0192184182406c5961176fa501e02740d532d5687681aa87ebc836bf *../Respuesta revision/Fase 2/resultados_fase2_brecha1.csv
+c762578d375d7c45c57c4e85a605e79ba57f84513695371410167e50b631a2a6 *../Respuesta revision/Fase 2/resultados_fase2_brecha23.csv
+b1e59fd0251a0ebd12afb65b024a915eab2be485d00da5635182c198d07d3965 *../Cribado brecha 1/resultados_evaluacion_brecha1.csv
+48ebde3a2faaa46cf8a214201be6e135d814838073f27bfa8ba1d6eabf8a22d8 *../Brecha 2-3/resultados_evaluacion_brecha23.csv
+76c8bb55e37c7fa59b99b0859c3f9df4475d8a8bc1311877044ef8db51a565c3 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildplain/precpack.exe

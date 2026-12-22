@@ -17,3 +17,6 @@ Guía de factibilidad BPP-GP revisada_[1-9].docx
 Guion y conceptos BPP-GP.docx
 Guion y conceptos BPP-GP_[1-4].docx
 Guía de seguimiento BPP-GP.docx
+
+# Binarios compilados: se generan desde su .cpp
+*.exe

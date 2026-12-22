@@ -1,0 +1,1 @@
+{"n": "500", "family": "separation-01", "instance": "instance_n=500_485", "banda": "30+", "lb_init": "266", "ub_init": "302", "gap_init": "36", "status": "OPTIMAL", "lb1": 288, "ub1": 288, "s1": 105.8152107, "pico": 752679164, "reloj1": 105.9, "sol1": "corridas\\separation-01\\instance_n=500_485\\precpack\\solutions\\separation-01\\n_0500\\instance_n=500_485.sol"}

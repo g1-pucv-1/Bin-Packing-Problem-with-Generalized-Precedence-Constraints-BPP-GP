@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reparación CP-SAT en BPP-GP</title>
+<meta name="claude:search" content="Explicación animada y paso a paso de la propuesta de reparación con CP-SAT dentro del solucionador PrecPack para el problema de empaquetado con precedencias generalizadas (BPP-GP). Un ejemplo pequeño muestra cómo se quita una posición, se libera un vecindario guiado por el grafo de precedencias y se certifica el óptimo; un segundo ejemplo muestra un caso sin holgura donde la reparación no encuentra nada. Debajo, barras con los resultados de las evaluaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6270,#9aa2b2);
+--line:light-dark(#d9dce3,#2a303b);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);
+--tint:light-dark(#dce8f4,#1b3450);--fix:light-dark(#eceef2,#232831);--redt:light-dark(#fbe3e4,#4a1d22);--panel:light-dark(#f5f6f8,#151a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 12px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:600;margin:0 0 10px}
+h3{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:20px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+svg{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:14px}
+.num{color:var(--red);font-weight:600;font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Literata,serif;cursor:pointer}
+.dots button[aria-current=step]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font:600 16px Literata,serif;cursor:pointer}
+.ctl button.pri{background:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.key{padding:8px 4px 2px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c);border:1.5px solid var(--b,transparent)}
+.txt p:last-child{margin-bottom:0}
+.fade{transition:opacity .4s}
+.c2{border-top:1px solid var(--line)}
+.stage+.small{margin-top:12px}
+.it rect{transition:fill .5s,stroke .5s}
+.it,.slot{transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .6s}
+.arcs{transition:opacity .35s}
+@media(prefers-reduced-motion:reduce){.it,.slot,.arcs,.it rect,.fade{transition:none!important}}
+.res{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:30px;border-radius:4px;background:var(--line);position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--mute);border-radius:4px}
+.bar.hi i b{background:var(--red)}
+.bar i em{position:absolute;left:8px;top:3px;font-style:normal;font-weight:600;color:#fff;font-size:15px}
+.big{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:600;color:var(--red)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes div{border-top:2px solid var(--ink);padding-top:10px}
+.small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Quitar una posición y reparar: así se certifica el óptimo antes</h1>
+<p class="lead">La propuesta agrega a PrecPack un paso corto con CP-SAT. Cuando la inicialización deja la mejor solución a pocas posiciones de la cota inferior, intenta construir una con una posición menos. Si lo logra y la brecha era 1, el óptimo queda demostrado sin búsqueda exacta.</p>
+<div class="stage" id="caso1"></div>
+<p class="small">Ejemplo pequeño hecho a mano para ilustrar (13 ítems, capacidad 10). Los pares reales tienen de 500 a 1.000 ítems.</p>
+</div></header>
+
+<section class="band c2"><div class="wrap">
+<h2>Cuando no alcanza: sin holgura, la reparación empata o pierde un poco</h2>
+<p class="lead">En la familia de separaciones 0–1, las posiciones quedan casi llenas y ningún arco orienta qué ítems liberar. La reparación gasta sus 0,75 s sin encontrar nada, y PrecPack sigue como si no existiera.</p>
+<div class="stage" id="caso2"></div>
+<p class="small">Ejemplo pequeño ilustrativo, comprobado con la misma función de reparación del proyecto (<code>repair</code> de <code>piloto_otto.py</code>): los 7 intentos terminan en INFEASIBLE, con vecindarios de 5 y de 8 ítems, y el modelo completo sí encuentra la solución de 6.</p>
+<div class="cols">
+<div>
+<h3>Brecha 1 por familia · certificados a 75 s</h3>
+<div id="b3"></div>
+<p class="small">Conjunto de evaluación del análisis A4 (150 de los 151 pares). En 0–1 la guiada gana 4–0, p = 0,12: no significativo. En 0–3, 32–0.</p>
+</div>
+<div>
+<h3>Brecha 4–6 · 53 pares de diseño</h3>
+<div id="b4"></div>
+<p class="small">Iterativa frente a original 2–0, p = 0,50. Cuando ambos certifican, la iterativa llega 0,34 s más tarde en mediana: la espera de la reparación cuenta en el reloj.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band res"><div class="wrap">
+<h2>Con la misma ventana de 75 s, la reparación certifica bastantes más pares</h2>
+<p>Certificados del óptimo por brazo, con protocolo congelado. Cada control quita una pieza de la idea: más tiempo de inicialización, vecindario al azar o CP-SAT sobre el modelo completo.</p>
+<div class="cols">
+<div>
+<h3>Brecha 1 · 151 pares</h3>
+<div id="b1"></div>
+<p class="small">Guiada frente a original: 36 a favor, 0 en contra. Frente a inicialización ampliada 34–0; frente a aleatoria 16–0. Frente a CP-SAT sobre el modelo completo, 18–0.</p>
+</div>
+<div>
+<h3>Brecha 2–3 · 97 pares</h3>
+<div id="b2"></div>
+<p class="small">Iterativa frente a original 18–0; frente a un solo paso 16–0; frente a iterativa aleatoria 14–0. Con brecha 1 la iterativa iguala a la guiada (121 frente a 120), así que se presenta un solo método.</p>
+</div>
+</div>
+<div class="notes">
+<div><div class="big">36–0</div><p>pares que cambian de no certificado a certificado frente al PrecPack original con brecha 1, y ninguno al revés.</p></div>
+<div><h3>Dónde funciona</h3><p>El efecto está en la familia de separaciones 0–3 (32–0 con brecha 1). En la familia 0–1 no es significativo (4–0, p = 0,12): hay que empaquetar casi sin holgura y las precedencias no orientan el vecindario.</p></div>
+<div><h3>Dónde no</h3><p>Con brecha 4–6 no hay efecto, y dar más presupuesto a la reparación no ayuda. Con brecha 1 a 3 cae el 12,3 % de los pares de 500 a 1.000 ítems; con efecto demostrado, el 9,3 %.</p></div>
+</div>
+</div></section>
+
+<template id="tpl">
+<figure>
+<svg viewBox="0 0 760 540" role="img" aria-label="Posiciones numeradas con ítems apilados y arcos de separación"></svg>
+<div class="key">
+<span style="--c:var(--tint)">Ítem</span>
+<span style="--c:var(--fix)">Fijo</span>
+<span style="--c:var(--redt);--b:var(--red)">Liberado</span>
+<span style="--c:var(--red)">Movido</span>
+</div>
+</figure>
+<div class="side">
+<div class="num"></div>
+<div class="txt" aria-live="polite"></div>
+<div class="dots"></div>
+<div class="ctl">
+<button class="prev" type="button">Anterior</button>
+<button class="next pri" type="button">Siguiente</button>
+<button class="play" type="button">Reproducir</button>
+</div>
+</div>
+</template>
+
+<script>
+{
+const C=10,H=30,BW=78,GAP=24,X0=50,BASE=500;
+const NS='http://www.w3.org/2000/svg';
+const bx=b=>X0+(b-1)*(BW+GAP);
+
+/* Caso 1: familia 0–3, la reparación certifica */
+const W1={A:4,B:3,C:5,D:2,E:4,F:3,G:3,H:5,I:2,J:4,K:3,L:5,M:2};
+const A1=[['A','H',4],['H','L',1],['E','K',2],['B','G',2],['G','L',2],['D','I',1],['F','J',2]];
+const S7={A:1,B:1,C:2,D:2,E:3,F:3,G:4,H:5,I:5,J:6,K:6,L:7,M:7};
+const SH={A:1,B:1,C:2,D:2,E:3,F:3,G:0,H:4,I:4,J:5,K:5,L:6,M:6};
+const S6={A:1,B:1,C:2,D:2,E:3,F:3,G:4,H:5,I:4,J:5,K:6,L:6,M:6};
+const F1=['G','A','H','E','F','I','J','K'],M1=['G','H','K'];
+const CASO1=[
+{t:'El problema',p:['Cada columna es una posición numerada con capacidad 10; cada bloque es un ítem, con alto igual a su peso.','Las flechas son precedencias generalizadas: «A→H ≥4» pide que H quede al menos 4 posiciones después de A. El objetivo es usar el menor número de posiciones.'],s:S7,n:7,arcs:'all',info:'Minimizar posiciones usadas'},
+{t:'Cotas tras la inicialización',p:['PrecPack arranca con una heurística y encuentra esta solución de 7 posiciones: la cota superior (UB) es 7.','La cadena A→H→L exige al menos 1+4+1 = 6 posiciones: la cota inferior (LB) es 6. La brecha es 1. Sin la propuesta, PrecPack tiene que demostrar con búsqueda exacta si 6 es posible, y eso puede agotar el tiempo.'],s:S7,n:7,arcs:['A>H','H>L'],info:'UB = 7  ·  LB = 6'},
+{t:'Elegir qué posición quitar',p:['La idea: construir directamente una solución con UB−1 = 6 posiciones.','Se ordenan las posiciones por cuántos ítems tienen y cuántos arcos «justos» las cruzan (arcos que ya están a la distancia mínima). La posición 4 es la que menos estorba: un ítem y un arco justo, A→H.'],s:S7,n:7,arcs:['A>H'],mark:4,info:'UB = 7  ·  LB = 6'},
+{t:'Quitar la posición',p:['Se elimina la posición 4 y todo lo que estaba a la derecha se corre un lugar a la izquierda.','G queda sin lugar, y el arco A→H queda en falta: ahora H está solo 3 posiciones después de A, y se pedían 4.'],s:SH,n:6,arcs:['A>H'],bad:['A>H'],info:'UB = 6 (por construir)  ·  LB = 6'},
+{t:'Vecindario guiado por las precedencias',p:['Se liberan solo algunos ítems: G, los extremos del arco en falta (A y H) y vecinos cercanos hasta completar el tamaño del vecindario (24, 48 u 80 ítems en los pares reales).','El resto queda fijo. Así el subproblema es pequeño y CP-SAT lo resuelve en fracciones de segundo.'],s:SH,n:6,arcs:['A>H'],bad:['A>H'],free:F1,info:'UB = 6 (por construir)  ·  LB = 6'},
+{t:'CP-SAT repara',p:['CP-SAT busca dónde poner los ítems liberados respetando capacidad y separaciones, con todo lo demás fijo.','Encuentra una: G va a la posición 4, H sube a la 5 y K pasa a la 6. Si no encontrara, se prueba otra posición o un vecindario más grande, hasta agotar 0,75 s.'],s:S6,n:6,arcs:'all',free:F1,moved:M1,info:'UB = 6  ·  LB = 6'},
+{t:'Óptimo certificado',p:['La solución usa 6 posiciones y la cota inferior es 6: UB = LB, así que es óptima, sin búsqueda exacta. PrecPack valida la solución y la toma como incumbente.','Con brecha 2 o 3, la versión iterativa repite el ciclo sobre cada solución reparada hasta llegar a la LB o agotar el presupuesto.'],s:S6,n:6,arcs:'all',moved:M1,info:'UB = LB = 6  ·  óptimo certificado',red:1}
+];
+
+/* Caso 2: familia 0–1, la reparación no encuentra nada */
+const W2={A:6,B:2,C:3,D:4,E:2,F:5,G:5,H:6,I:6,J:3,K:5,L:6,M:5};
+const A2=[['E','L',1],['J','L',1],['B','C',1],['D','G',1],['D','M',1],['C','I',1],['I','L',1]];
+const T7={A:1,B:1,C:4,D:2,E:1,F:2,G:5,H:3,I:6,J:3,K:4,L:7,M:5};
+const TX={...T7,L:0};
+const T6={A:1,B:1,C:2,D:5,E:1,F:3,G:6,H:2,I:4,J:4,K:3,L:5,M:6};
+const F2=['L','I','M','G','C'],M2=['C','D','F','G','H','I','J','K','L','M'];
+const CASO2=[
+{t:'Otro par: casi sin holgura',p:['Mismas reglas, pero todas las separaciones son de 1: «I→L ≥1» solo pide que L vaya después de I. La inicialización deja 7 posiciones (UB = 7).','Aquí la cota inferior viene de la capacidad: 58 de peso en posiciones de 10 exigen al menos 6 (LB = 6). En 6 posiciones sobrarían solo 2 unidades de espacio. Los números sobre cada columna son su espacio libre.'],s:T7,n:7,arcs:'all',gaps:1,info:'UB = 7  ·  LB = 6 por capacidad'},
+{t:'Quitar la posición 7',p:['Con separaciones de 1 ningún arco cruza una posición, así que el grafo no dice a quién liberar: la regla elige la posición 7 solo porque tiene un ítem.','L pesa 6 y tiene que ir después de I. El espacio libre está repartido en huecos de 1, 1, 2 y 4: en ninguna posición caben 6.'],s:TX,n:6,arcs:['I>L','E>L','J>L'],gaps:1,info:'UB = 6 (por construir)  ·  LB = 6'},
+{t:'CP-SAT no encuentra solución',p:['Se liberan L y sus vecinos más cercanos (I, M, G y C); el resto queda fijo.','CP-SAT demuestra que así no se puede: INFEASIBLE. Para hacerle sitio a L habría que mover ítems en casi todas las posiciones, y las cercanas están llenas.'],s:TX,n:6,arcs:['I>L'],gaps:1,free:F2,info:'CP-SAT: INFEASIBLE'},
+{t:'Las demás posiciones tampoco sirven',p:['La reparación prueba quitar las posiciones 6, 5, 4, 3, 2 y 1, y con vecindarios más grandes. En este ejemplo los 7 intentos terminan en INFEASIBLE, incluso liberando 8 de los 13 ítems.','En los pares reales de la familia 0–1 pasa lo mismo: el 87 % de los intentos termina en INFEASIBLE, y en el 82 % de los pares se agotan los 0,75 s sin reparar.'],s:T7,n:7,arcs:[],x:1,info:'7 intentos  ·  0 reparaciones',red:1},
+{t:'PrecPack sigue como el original',p:['Sin reparación, PrecPack continúa la búsqueda exacta desde la misma solución de 7, igual que el original.','Si ambos certifican, o ninguno, es un empate. Pero la espera de la reparación cuenta en el reloj: cuando ambos certifican, el método llega algo más tarde. Esa es la pérdida.'],s:T7,n:7,arcs:'all',info:'UB = 7  ·  LB = 6  ·  búsqueda exacta'},
+{t:'La solución de 6 existía, pero lejos',p:['Con el modelo completo, CP-SAT sí encuentra una solución de 6 posiciones. Pero 10 de los 13 ítems cambian de lugar, en todas las posiciones menos la 1.','Ese reacomodo global no cabe en un vecindario local. Por eso, en la familia 0–1 el efecto no es significativo.'],s:T6,n:6,arcs:'all',moved:M2,info:'Óptimo de 6: mueve 10 de 13 ítems'}
+];
+
+const tpl=document.getElementById('tpl');
+const stages=[];
+let active=null;
+
+function Stage(root,W,ARCS,STEPS){
+ root.appendChild(tpl.content.cloneNode(true));
+ const svg=root.querySelector('svg'),q=s=>root.querySelector(s);
+ const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+ const pre=root.id;
+ const defs=el('defs',{});
+ for(const [id,c] of [['ah','var(--blue)'],['ar','var(--red)']]){const m=el('marker',{id:pre+id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:c},m)}
+ const slots=[];
+ for(let b=1;b<=7;b++){
+  const g=el('g',{class:'slot'});
+  const r=el('rect',{x:0,y:BASE-C*H,width:BW,height:C*H,rx:4,fill:'none',stroke:'var(--line)','stroke-width':1.5},g);
+  const t=el('text',{x:BW/2,y:BASE+24,'text-anchor':'middle','font-size':17,'font-weight':600,fill:'var(--mute)'},g);t.textContent=b;
+  const gp=el('text',{x:BW/2,y:BASE-C*H+20,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'var(--mute)',class:'fade'},g);
+  const x=el('text',{x:BW/2,y:BASE-C*H-14,'text-anchor':'middle','font-size':26,'font-weight':600,fill:'var(--red)',class:'fade'},g);x.textContent='✗';
+  x.style.transitionDelay=`${(7-b)*0.22}s`;
+  g.style.transform=`translate(${bx(b)}px,0)`;slots.push({g,r,t,gp,x});
+ }
+ el('text',{x:X0-10,y:BASE-C*H+5,'text-anchor':'end','font-size':13,fill:'var(--mute)'}).textContent='C';
+ const arcG=el('g',{class:'arcs'});
+ const items={};
+ for(const k in W){
+  const g=el('g',{class:'it'});
+  const r=el('rect',{x:4,y:0,width:BW-8,height:W[k]*H-3,rx:4,'stroke-width':2},g);
+  const t=el('text',{x:BW/2,y:W[k]*H/2+6,'text-anchor':'middle','font-size':18,'font-weight':600},g);t.textContent=k;
+  const w=el('text',{x:BW-10,y:16,'text-anchor':'end','font-size':13},g);w.textContent=W[k];
+  items[k]={g,r,t,w};
+ }
+ const info=el('text',{x:X0,y:28,'font-size':20,'font-weight':600});
+ const lay=s=>{const pos={},load={};for(const k in W){const b=s[k];if(!b){pos[k]={x:bx(7),y:BASE-C*H/2-W[k]*H/2};continue}load[b]=(load[b]||0)+W[k];pos[k]={x:bx(b),y:BASE-load[b]*H}}return {pos,load}};
+ let cur=0,timer=null,last=-1,tm=0;
+ function drawArcs(st,pos){
+  arcG.textContent='';
+  const show=st.arcs==='all'?ARCS:ARCS.filter(a=>st.arcs.includes(a[0]+'>'+a[1]));
+  const top=BASE-C*H,lanes=[];
+  const list=show.filter(([i,j])=>st.s[i]&&st.s[j]).map(([i,j,g])=>{
+   const o=((ARCS.findIndex(a=>a[0]===i&&a[1]===j))%3-1)*12;
+   return {i,j,g,x1:pos[i].x+BW/2+o,x2:pos[j].x+BW/2+o};
+  }).sort((a,b)=>(a.x2-a.x1)-(b.x2-b.x1));
+  for(const a of list){
+   let l=0;while((lanes[l]||[]).some(b=>!(a.x2+40<b.x1||b.x2+40<a.x1)))l++;
+   (lanes[l]=lanes[l]||[]).push(a);
+   const y0=top-4,y=top-22-l*22,bad=st.bad&&st.bad.includes(a.i+'>'+a.j);
+   const c=bad?'var(--red)':'var(--blue)';
+   el('path',{d:`M${a.x1} ${y0}V${y+6}Q${a.x1} ${y} ${a.x1+6} ${y}H${a.x2-6}Q${a.x2} ${y} ${a.x2} ${y+6}V${y0}`,fill:'none',stroke:c,'stroke-width':bad?3:2,'marker-end':`url(#${pre}${bad?'ar':'ah'})`,'stroke-dasharray':bad?'6 4':''},arcG);
+   const lt=el('text',{x:(a.x1+a.x2)/2,y:y+5,'text-anchor':'middle','font-size':14,'font-weight':600,fill:c,stroke:'var(--bg)','stroke-width':5,'paint-order':'stroke'},arcG);
+   lt.textContent=`${a.i}→${a.j} ≥${a.g}`+(bad?` (hay ${st.s[a.j]-st.s[a.i]})`:'');
+  }
+ }
+ function render(){
+  const st=STEPS[cur],{pos,load}=lay(st.s);
+  slots.forEach((o,ix)=>{const b=ix+1,m=st.mark===b;
+   o.g.style.opacity=b<=st.n?1:0;
+   o.r.setAttribute('stroke',m?'var(--red)':'var(--line)');
+   o.r.setAttribute('stroke-width',m?3.5:1.5);
+   o.r.setAttribute('stroke-dasharray',m?'8 5':'');
+   o.t.setAttribute('fill',m?'var(--red)':'var(--mute)');
+   o.gp.textContent=C-(load[b]||0);o.gp.style.opacity=st.gaps&&b<=st.n?1:0;
+   o.x.style.opacity=st.x?1:0;
+  });
+  for(const k in items){const it=items[k],p=pos[k];
+   it.g.style.transform=`translate(${p.x}px,${p.y}px)`;
+   const fr=st.free&&st.free.includes(k),mv=st.moved&&st.moved.includes(k),loose=!st.s[k];
+   let f='var(--tint)',s='var(--blue)',tc='var(--ink)';
+   if(st.free&&!fr){f='var(--fix)';s='var(--line)';tc='var(--mute)'}
+   if(fr||loose){f='var(--redt)';s='var(--red)';tc='var(--ink)'}
+   if(mv){f='var(--red)';s='var(--red)';tc='#fff'}
+   it.r.setAttribute('fill',f);it.r.setAttribute('stroke',s);it.r.setAttribute('stroke-dasharray',loose?'6 4':'');
+   it.t.setAttribute('fill',tc);it.w.setAttribute('fill',tc);it.w.style.opacity=.7;
+  }
+  info.textContent=st.info;info.setAttribute('fill',st.red?'var(--red)':'var(--ink)');
+  arcG.style.opacity=0;
+  clearTimeout(tm);tm=setTimeout(()=>{drawArcs(st,pos);arcG.style.opacity=1},cur===last?0:650);last=cur;
+  q('.num').textContent=`Paso ${cur+1} de ${STEPS.length}`;
+  q('.txt').innerHTML=`<h3>${st.t}</h3>`+st.p.map(x=>`<p>${x}</p>`).join('');
+  q('.prev').disabled=cur===0;q('.next').disabled=cur===STEPS.length-1;
+  root.querySelectorAll('.dots button').forEach((b,i)=>i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ }
+ q('.dots').innerHTML=STEPS.map((s,i)=>`<button type="button" aria-label="Paso ${i+1}: ${s.t}">${i+1}</button>`).join('');
+ const go=i=>{cur=Math.max(0,Math.min(STEPS.length-1,i));render();snap()};
+ const stop=()=>{clearInterval(timer);timer=null;q('.play').textContent='Reproducir'};
+ root.addEventListener('pointerdown',()=>active=api);
+ root.addEventListener('focusin',()=>active=api);
+ q('.dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go([...b.parentNode.children].indexOf(b))}});
+ q('.prev').addEventListener('click',()=>{stop();go(cur-1)});
+ q('.next').addEventListener('click',()=>{stop();go(cur+1)});
+ q('.play').addEventListener('click',()=>{
+  if(timer){stop();return}
+  if(cur===STEPS.length-1)go(0);
+  q('.play').textContent='Pausa';
+  timer=setInterval(()=>{if(cur>=STEPS.length-1){stop();return}go(cur+1)},5600);
+ });
+ const api={go:d=>{stop();go(cur+d)},get cur(){return cur},set:i=>{cur=Math.max(0,Math.min(STEPS.length-1,i|0));render()}};
+ return api;
+}
+function snap(){try{window.claude?.hot?.snapshot?.(()=>({cur:stages[0].cur,cur2:stages[1].cur}))}catch(e){}}
+
+stages.push(Stage(document.getElementById('caso1'),W1,A1,CASO1));
+stages.push(Stage(document.getElementById('caso2'),W2,A2,CASO2));
+active=stages[0];
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')active.go(1);if(e.key==='ArrowLeft')active.go(-1)});
+
+const bars=(id,rows,n)=>document.getElementById(id).innerHTML=rows.map(([l,v,h,m])=>`<div class="bar${h?' hi':''}"><span>${l}</span><i><b style="width:${v/(m||n)*100}%"></b><em>${v}${m?' de '+m:''}</em></i></div>`).join('');
+bars('b1',[['PrecPack original',84],['Inicialización ampliada',86],['Reparación aleatoria',104],['Reparación guiada',120,1]],151);
+bars('b2',[['PrecPack original',57],['Guiada de un paso',59],['Iterativa guiada',75,1]],97);
+bars('b3',[['0–1 · original',31,0,56],['0–1 · guiada',35,0,56],['0–3 · original',52,0,94],['0–3 · guiada',84,1,94]]);
+bars('b4',[['PrecPack original',31],['Iterativa guiada',33]],53);
+
+const start=d=>{stages[0].set(d&&d.cur);stages[1].set(d&&d.cur2)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+evaluacion,n,family,instance,gana_fase2,hook_lb_fase2,hook_ub_fase2,lb,ub,mismo_incumbente,estado,llega_lb,t_lb,segundos,lb_0.75s,lb_5.0s,lb_20.0s
+brecha1,1000,separation-03,instance_n=1000_164,metodo,141,142,141,142,True,UNKNOWN:1,False,,3.005,False,False,False
+brecha1,1000,separation-03,instance_n=1000_175,metodo,138,139,138,139,True,UNKNOWN:1,False,,3.005,False,False,False

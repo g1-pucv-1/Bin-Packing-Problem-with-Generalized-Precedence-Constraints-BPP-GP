@@ -1,0 +1,5 @@
+n,family,instance,gap_init,sample_rank
+750,separation-03,instance_n=750_247,,0
+1000,separation-03,instance_n=1000_249,,1
+750,separation-03,instance_n=750_142,,2
+500,separation-01,instance_n=500_457,,3

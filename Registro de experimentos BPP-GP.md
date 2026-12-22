@@ -264,6 +264,116 @@ El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
 | **Semilla y versión** | PrecPack e1c4291 hasta el punto de reparación; CP-SAT 9.15, 1 worker, random_seed 1; brazo azar con `random.Random(20261221 + número de instancia)`. Scripts `capturar_incumbentes.py`, `vecindario_capacidad.py` y `probar_capacidad.py` en `Familia 0-1/`. |
 | **Resultado y conclusión** | Llegan a la LB a 0,75 s: iterativa 8 (igual que en la prueba integrada), huecos 10 (2–0), mixto 9, azar 7, bloque contiguo 4; a 5 s, huecos y mixto 10; bloque sin tope por llamada, 8 a 20 s. Todas juntas: 12 de 38. Los vecindarios por espacio libre fallan por capacidad (66 % CAPACITY_INFEASIBLE): las precedencias con ítems fijos cercanos encierran a los ítems de la posición eliminada. Los bloques contiguos de hasta 320 ítems se prueban infactibles (92 %). **Conclusión:** en 0–1 la solución en la LB requiere un reacomodo global que no cabe en un vecindario local. La ganancia (+2 de 38) no justifica una prueba integrada; la limitación queda documentada con su mecanismo. Detalle en `Familia 0-1/informe_diseno_capacidad.md`. |
 
+## Experimento 23. CP-SAT sobre el modelo completo con más presupuesto (fase B1 de la respuesta a la revisión de seguimiento)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la ventaja sobre el control global se debe solo al presupuesto de 0,75 s. En el punto de reparación se da a CP-SAT el modelo completo con 20 s y se mide cuántos pares llegan a la LB a 0,75, 5 y 20 s. Protocolo congelado (`Fase B seguimiento/PROTOCOLO.md`). |
+| **Datos o instancias** | Los 36 pares decisivos entre el método y el control global en la fase 2: 32 de 0–3 en que ganaba el método (principal), 3 de 0–1 y 1 en que ganaba el global (500_237). El incumbente coincide con el de la fase 2 en 35 de 36. 36 corridas, 0 fallas, 3,5 min. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`) hasta el punto de reparación, 24 GiB; `reparar_global` sin cambios, 20 s, 1 worker, random_seed 1. Scripts `seleccionar_b1.py` y `b1_global.py`; huellas en `huellas.txt`. |
+| **Resultado y conclusión** | En los 32 pares principales, el modelo completo llega a la LB en 0 a 0,75 s, 0 a 5 s y 3 a 20 s (500_162, 500_166 y 500_302, entre 9 y 15 s); los otros 29 siguen UNKNOWN. En 0–1 llega 1 de 3 (1000_441, 2,3 s). **Lectura prefijada (3 de 32 = 9 % ≤ 1/3):** el modelo completo no alcanza al método ni con 27 veces su presupuesto; el vecindario guiado no es solo una cuestión de presupuesto. |
+
+## Experimento 24. Semillas de CP-SAT (fase B2 de la respuesta a la revisión de seguimiento)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si el resultado de la fase 2 depende de la semilla de CP-SAT en el subproblema de reparación (fija en 1). Se repite el brazo de la iterativa guiada con las semillas 2 y 3 y se compara con los controles de la fase 2. |
+| **Datos o instancias** | Los mismos pares de la fase 2: 151 de brecha 1 y 97 de brecha 2–3. 4 corridas de evaluación (2 semillas × 2 brechas), 496 corridas de PrecPack, 0 fallas, 50 min. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 75 s, 24 GiB y 4 procesos. La semilla de CP-SAT se reemplaza al resolver por `SEMILLA_CPSAT` (comprobado también en los procesos hijos). Holm sobre 4 controles; bootstrap por instancia base como en la fase 2. Script `ejecutar_b2.py`, análisis `analizar_fase_b.py`. |
+| **Resultado y conclusión** | **Brecha 1:** el método certifica 121, 121 y 122 de 151 con las semillas 1, 2 y 3; frente al control más fuerte (reparación aleatoria) gana 17–0, 17–0 y 18–0 (p Holm ≤ 1,5e-5), y frente al global 19–0, 19–0 y 20–0. **Brecha 2–3:** certifica 75, 74 y 76 de 97; frente a la iterativa aleatoria 14–0, 13–0 y 15–0 (p Holm ≤ 4,9e-4), frente al global 17–1, 16–1 y 18–1. Cambian de certificado entre semillas 2 de 151 y 7 de 97 pares. **Lectura prefijada:** robusta; con cada semilla y en cada evaluación el método supera a cada control con p Holm < 0,05. |
+
+## Experimento 25. Réplica fuera de la muestra con 250 ítems (fase B3 de la respuesta a la revisión de seguimiento)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si el resultado se replica en pares que nunca se cribaron: las instancias de 250 ítems de la familia 0–3. Cribado, selección de todos los pares con brecha 1–3 y evaluación de tres brazos (original, iterativa guiada e iterativa aleatoria). |
+| **Datos o instancias** | 525 pares de 250 ítems cribados (0 fallas): 63 con brecha 1–3 (38 con brecha 1, 9 con 2 y 16 con 3). 189 corridas de evaluación, 0 fallas; cribado y evaluación en 13 min. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 75 s, 24 GiB y 4 procesos. Rangos con `random.Random(20261222)`; orden de brazos y vecindario aleatorio con `20261211 + rango`. Holm sobre 2 comparaciones. Script `ejecutar_b3.py`. |
+| **Resultado y conclusión** | Los tres brazos certifican 60 de 63; los mismos 3 pares agotan los 75 s en todos. No hay ningún caso decisivo (0–0 frente a ambos controles); ΔRMST −0,49 s [−2,26; +0,48] frente al original y −0,59 s [−2,26; +0,32] frente a la aleatoria. La reparación se acepta en 16 pares con el método y en 4 con la aleatoria, pero con 250 ítems el BBR del original cierra la brecha igual. **Lectura prefijada:** potencia insuficiente (menos de 6 decisivos); se informa como descriptivo. **Conclusión:** con 250 ítems la reparación no hace daño pero tampoco es necesaria; la réplica fuera de la muestra en pares donde el original sí tiene dificultad queda pendiente. |
+
+## Experimento 26. Diagnóstico de brecha ≥ 4 (fase C de la respuesta a la revisión de seguimiento)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Lunes 21 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si en los pares con brecha ≥ 4 falta la solución o la cota inferior es débil, para elegir entre las líneas B1 (solución) y B2 (cota). Protocolo congelado (`Diagnostico brecha 4+/PROTOCOLO.md`). |
+| **Datos o instancias** | 42 pares sorteados, 7 por familia × banda de brecha (4–9, 10–29, ≥30), sin pares usados antes. 42 corridas de PrecPack y 26 de CP-SAT (los pares que PrecPack no certificó), 0 fallas. |
+| **Semilla y versión** | Sorteo con `random.Random(20261221)`. Etapa 1: PrecPack e1c4291 (`buildplain`), 600 s, 4 GiB, 3 procesos. Etapa 2: CP-SAT 9.15 global (`vaciar`), 8 workers, 60 s, random_seed 1. Scripts `seleccionar.py`, `ejecutar.py`, `analizar.py` y, posterior, `analisis_complementario.py`. |
+| **Resultado y conclusión** | Lectura prefijada **MIXTA** en ambas familias: la LB cierra 0,24 (0–1) y 0,17 (0–3) de la brecha y la UB 0,46 y 0,48. Certifican 17 de 42: los 14 de la banda 4–9 y 3 de los 28 de brechas mayores. En 0–3 con brecha 4–9 el óptimo suele ser la LB inicial (4 de 7). CP-SAT global mejora la UB en 4 pares; en 750_229 llega al óptimo en 1 s, cuando PrecPack seguía en 118. Análisis posterior: la brecha ≥ 4 mezcla dos regímenes. En el **habitual** (4,5–7 ítems por posición) certifican 16 de 17. En el de **ítems grandes** (la mitad mayores que C/2, 2 ítems por posición, LB0 ≈ número de ítems grandes) certifica 1 de 25, 20 agotan 4 GiB y la brecha final mediana por estrato sigue en 7–20; ese régimen es el 39 % de los 3.150 pares. **Conclusión:** ni B1 ni B2 por separado. El problema abierto más grande es el régimen de ítems grandes, que pide ambas cotas y una formulación que aproveche un ítem grande por posición. Con 4 GiB, el cierre por la LB es un mínimo. Detalle en `informe.md` e `informe_complementario.md`. |
+
+## Experimento 27. Cota por emparejamiento y haz para ítems grandes (exploratorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si una cota por emparejamiento fraccionario con conflictos de precedencia y una búsqueda en haz reducen la brecha en el régimen de ítems grandes. Sin protocolo congelado. |
+| **Datos o instancias** | Cota: 1.090 pares con n/LB < 2,5. Haz: los 25 pares de ítems grandes del experimento 26 y los 22 de `Medicion/diseno`. |
+| **Semilla y versión** | Haz en C++ (1 hilo, 8 s, semilla 1; 40 s y semillas 1 y 2 en 5 pares). Carpeta `Propuestas nuevas/emparejamiento/`. |
+| **Resultado y conclusión** | La cota es válida en 599 casos con óptimo conocido, tarda centésimas y mejora la LB inicial en 1.018 de 1.090 pares (mediana +9). Brecha mediana: 6 frente a 11 de PrecPack a 600 s y 4 GiB (25 pares), y 7 frente a 12 a 75 s (22 pares). Un par que PrecPack dejó abierto se cierra: 750_326 0–1, óptimo 392. Propagar la cota por las precedencias y aplicar la reparación actual casi no aportan. **Conclusión:** seguir; reduce la brecha, pero todavía casi no certifica. Falta integrarlo y evaluarlo con protocolo en pares nuevos. |
+
+## Experimento 28. CP-SAT global seguido de la reparación (brecha ≥ 4, 0–3)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si CP-SAT global (sin pista, hasta 5 s) antes de la reparación permite llegar a la LB en pares 0–3 de ítems chicos con brecha ≥ 4, frente a la reparación sola. 1 hilo y 20 s por brazo, fuera de PrecPack. Protocolo congelado (`Global y reparacion/PROTOCOLO.md`). |
+| **Datos o instancias** | 40 pares sin usar, 20 con brecha 4–9 y 20 con ≥ 10. 0 fallas, 4 min. |
+| **Semilla y versión** | Sorteo `random.Random(20261222)`; CP-SAT 9.15, random_seed 1; incumbentes de PrecPack e1c4291 (`buildplain`). Scripts `probar.py` y `analizar.py`; huellas en `huellas.txt`. |
+| **Resultado y conclusión** | Global + reparación llega a la LB en 9 pares y la reparación sola en 0 (9–0, p = 0,004). **Lectura prefijada: seguir.** Los 9 los cierra CP-SAT solo, en menos de 4 s; la reparación no agrega cierres, así que la idea de la cadena no se sostiene. Posterior: los 9 tienen más de 6 ítems por posición; PrecPack solo cierra 4 de ellos en 75 s, así que el aporte nuevo es de 5 de 40. El global sin pista no llega a la LB en ninguno de los 32 pares 0–3 de B1 que ganaba el método: ese control se mantiene. **Conclusión:** global para brecha ≥ 4 con muchos ítems por posición y reparación para brecha 1–3 son complementarios; falta confirmarlo integrado en PrecPack. |
+
+## Experimento 29. CP-SAT global integrado en PrecPack (brecha ≥ 4, 6 o más ítems por posición)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si CP-SAT global sin pista (hasta 5 s) en el punto de reparación, cuando la brecha es ≥ 4 y n/LB ≥ 6, certifica pares que PrecPack no certifica a 75 s. Control sin CP-SAT: búsqueda en haz con la misma regla y tope. Protocolo congelado (`Global integrado/PROTOCOLO.md`). |
+| **Datos o instancias** | Los 86 pares sin usar que cumplen la regla: 37 de 0–3 y 49 de 0–1. 258 corridas, 0 fallas, 41 min. |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 75 s, 24 GiB, 4 procesos; CP-SAT 9.15, 1 hilo, random_seed 1. Orden de brazos con `20261211 + rango`. Huellas en `huellas.txt`. |
+| **Resultado y conclusión** | **0–3 (principal):** certifican original 9, global 26 y haz 13 de 37. Global frente a original 17–0 (p = 1,5e-5), ΔRMST −32,1 s [−43,6; −20,7]; frente al haz 13–0 (p = 2,4e-4). **Lectura prefijada: se confirma, y CP-SAT supera al haz.** Los 17 se certifican en 4–8 s, y en 15 el original nunca mejoró su UB. **0–1 (secundaria):** el global no certifica ninguno más y cuesta 3,0 s en promedio; el haz gana 4–0 (p = 0,12). **Conclusión:** la propuesta se amplía a brecha ≥ 4 en 0–3 con muchos ítems por posición. Los pares ganados vienen de pocas configuraciones de Otto; faltan otras semillas y saber qué componente de CP-SAT da la solución. |
+
+## Experimento 30. Qué parte de CP-SAT daba las soluciones: una regla de lista (exploratorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Por qué CP-SAT global cierra pares 0–3 con brecha ≥ 4 en 1–2 s (experimentos 28 y 29), y si una regla de lista sin CP-SAT logra lo mismo. Posterior, sin protocolo congelado. |
+| **Datos o instancias** | Registros de CP-SAT en 12 pares; reglas de lista en los 86 pares del experimento 29 y en los 3.150 de la población; regla integrada en los 37 pares 0–3 y en los 12 de 0–1 que el original no certificó (49 corridas, 0 fallas, 7 min). |
+| **Semilla y versión** | PrecPack e1c4291 (`buildplain`), 75 s, 4 procesos; regla determinista (cola más larga, luego más pesado; directa e inversa). Carpeta `Mecanismo CP-SAT/`. |
+| **Resultado y conclusión** | CP-SAT llega a la LB con una construcción voraz (0–3 conflictos). La regla, en milisegundos, certifica 27 de 37 en 0–3 (CP-SAT 26, haz 13, original 9) y 4 de los 12 de 0–1 (CP-SAT 0, haz 4). Llega a la LB en 124 de 169 pares 0–3 donde la LB es la del camino más largo y en 8 de 432 donde no. Reproduce 0 de los 37 pares ganados por la reparación con brecha 1 y 3 de los 18 con brecha 2–3. **Conclusión:** el efecto del experimento 29 no se debe a CP-SAT; el brazo global se reemplaza por la regla, que es clásica y no es una contribución nueva. La reparación sigue siendo necesaria donde manda la capacidad, pero hay que compararla con PrecPack + regla. |
+
+## Experimento 31. Reparación desde la solución de la regla de cola
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la reparación guiada cierra los pares que la regla de cola (experimento 30) baja de brecha ≥ 4 a 1–3. Exploratorio, fuera de PrecPack, con criterio fijado antes de correr (`Regla y reparacion/PROTOCOLO.md`). |
+| **Datos o instancias** | 102 pares 0–3 con 2,5 o más ítems por posición, sin los reservados. 0 fallas, 3 min. |
+| **Semilla y versión** | Guiada a 0,75 s y 5 s; aleatoria iterativa a 5 s con semilla `20261224 + índice`. CP-SAT 9.15, 1 hilo. |
+| **Resultado y conclusión** | Ninguna variante llega a la LB en ningún par (0 de 102). A 5 s la guiada mejora la regla en 6 pares y la aleatoria en 5. En 8 de los 14 pares con óptimo conocido el óptimo es la LB, así que el fallo no se explica solo por la cota. **Lectura prefijada: parar.** La regla y la reparación no se encadenan; la reparación queda en brecha 1–3 desde la solución de PrecPack. |
+
+## Experimento 32. Reparación frente a PrecPack con la regla de cola
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Martes 22 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la reparación guiada mantiene su ventaja cuando PrecPack ya incluye la regla de cola (experimento 30). Protocolo congelado antes de lanzar (`Comparacion con regla/PROTOCOLO.md`). |
+| **Datos o instancias** | Los 248 pares de la fase 2 (151 de brecha 1 y 97 de brecha 2–3): 78 corridos de nuevo y 170 reutilizados, donde la regla no cambia la solución inicial. |
+| **Semilla y versión** | PrecPack e1c4291, CP-SAT 9.15, 75 s, 24 GiB, 4 procesos. 156 corridas, 0 fallas, 13 min. |
+| **Resultado y conclusión** | Brecha 1: 121 frente a 84 certificados, 37–0 (p Holm = 2,9e-11), ΔRMST −20,4 s. Brecha 2–3: 79 frente a 65, 14–0 (p Holm = 1,2e-4), ΔRMST −10,6 s. **Lectura prefijada: se sostiene en las dos.** La regla quita 4 de las 18 victorias de brecha 2–3 y ninguna de brecha 1. No es una réplica: los pares son los mismos de la fase 2. |
+
 ---
 
 *No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

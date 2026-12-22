@@ -1,0 +1,1 @@
+{"instance": "instance_n=1000_101", "n": 1000, "family": "separation-01", "arm": "emparejar", "hook_lb": 506, "hook_ub": 554, "heur_ub": 521, "heur_s": 2.011, "lower": 514, "upper": 521, "status": "TIME_LIMIT", "solver_s": 75.0631146, "peak_bytes": 1106949372}
