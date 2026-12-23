@@ -1,0 +1,1 @@
+{"instance": "instance_n=1000_183", "n": 1000, "family": "separation-03", "arm": "ventanas", "sample_rank": 10, "hook_lb": 500, "hook_ub": 528, "cota": 510, "haz_ub": 523, "ext_ub": 515, "cota_s": 3.054, "ext_s": 8.015, "lower": 510, "upper": 515, "status": "TIME_LIMIT", "solver_s": 75.1007404, "peak_bytes": 2042109200, "states": 3946538}

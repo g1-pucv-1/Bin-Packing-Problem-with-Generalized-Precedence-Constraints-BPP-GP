@@ -1,0 +1,1 @@
+{"instance": "instance_n=750_186", "n": 750, "family": "separation-01", "arm": "expulsion", "sample_rank": 54, "hook_lb": 379, "hook_ub": 414, "cota": 395, "haz_ub": 401, "ext_ub": 395, "cota_s": 2.171, "ext_s": 6.871, "lower": 395, "upper": 395, "status": "OPTIMAL", "solver_s": 9.9776767, "peak_bytes": 0, "states": 0}

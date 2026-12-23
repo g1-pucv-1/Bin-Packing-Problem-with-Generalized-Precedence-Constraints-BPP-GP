@@ -23,6 +23,8 @@ Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de 
 | Regla de lista (exp. 28 a 31, exploratorios) | En brecha ≥ 4, una regla de lista clásica iguala a CP-SAT sobre el modelo completo (27 y 26 de 37 pares 0–3, frente a 9 del original). No se encadena con la reparación (0 de 102) |
 | Reparación frente a PrecPack con la regla (exp. 32, protocolo congelado) | En los mismos 248 pares, 121 certificados frente a 84 con brecha 1 (37–0) y 79 frente a 65 con brecha 2–3 (14–0) |
 | Réplica con desfases nuevos (exp. 33, protocolo congelado) | 291 pares 0–3 nunca corridos: 134 frente a 91 de 155 con brecha 1 (43–0) y 103 frente a 94 de 136 con brecha 2–3 (9–0, efecto menor). Los grafos originales comparten la secuencia de desfases |
+| Ítems grandes (exp. 35, protocolo congelado) | En 48 pares nuevos, la brecha final mediana baja de 14 a 4 con la cota de emparejamiento y la búsqueda por ventanas (47 mejor, 1 peor); con cota y haz queda en 5,5. Cierra 2 pares frente a 0 |
+| Ítems grandes (exp. 38, protocolo congelado) | En 96 pares nuevos, las cotas nuevas y la búsqueda por expulsión certifican 22 óptimos en 75 s; PrecPack solo, 0, y las mismas cotas con haz, 2. La brecha mediana es 2, 14 y 5 |
 | Pendiente | La prueba con 24 GiB requiere un equipo con más memoria |
 
 El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](Registro%20de%20experimentos%20BPP-GP.md), y la respuesta a la revisión en [`Plan de respuesta a la revisión.md`](Plan%20de%20respuesta%20a%20la%20revisi%C3%B3n.md).
@@ -44,7 +46,9 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Robustez 12GiB/` | Fase 4: los 39 decisivos con 300 s y 12 GiB (exp. 21) |
 | `Familia 0-1/` | Análisis A4: por qué la familia 0–1 no responde, y criba de vecindarios por capacidad (experimento 22, resultado negativo) |
 | `Diagnostico brecha 4+/` | Diagnóstico de brecha ≥ 4 (experimento 26): protocolo, scripts, corridas, informe prefijado y análisis complementario |
-| `Propuestas nuevas/emparejamiento/` | Cota por emparejamiento y búsqueda en haz para ítems grandes (experimento 27, exploratorio) |
+| `Propuestas nuevas/emparejamiento/` | Cota por emparejamiento, búsqueda en haz, ventanas y expulsión para ítems grandes (experimentos 27, 34, 36 y 37, exploratorios) |
+| `Items grandes integrados/` | Evaluación de la cota y las ventanas integradas en PrecPack (experimento 35, protocolo congelado) |
+| `Expulsion integrada/` | Evaluación de las cotas nuevas y la búsqueda por expulsión integradas en PrecPack (experimento 38, protocolo congelado) y verificación de sus certificados |
 | `Global y reparacion/` | CP-SAT global antes de la reparación en brecha ≥ 4 (experimento 28): protocolo, scripts e informe |
 | `Global integrado/` | CP-SAT global integrado en PrecPack, 86 pares nuevos (experimento 29): protocolo, scripts, corridas e informes |
 | `Mecanismo CP-SAT/` | Por qué funcionaba CP-SAT global: una regla de lista lo iguala (experimento 30) |

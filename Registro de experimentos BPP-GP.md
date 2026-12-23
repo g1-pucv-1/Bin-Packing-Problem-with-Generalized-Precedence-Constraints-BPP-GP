@@ -385,6 +385,61 @@ El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
 | **Semilla y versión** | Desfases con `random.Random("20261223-<n>-<k>")`; rangos con 20261224. PrecPack e1c4291, CP-SAT 9.15, 75 s, 24 GiB, 4 procesos. 582 corridas, 0 fallas, 1 h 22 min con el cribado. |
 | **Resultado y conclusión** | Brecha 1: 134 frente a 91 certificados, 43–0 (p Holm = 4,5e-13), ΔRMST −23,3 s. Brecha 2–3: 103 frente a 94, 9–0 (p Holm = 0,0039), ΔRMST −4,6 s. **Lectura prefijada: se confirma en las dos.** En brecha 2–3 el efecto es menor que en el experimento 32 y 8 de los 9 casos vienen de bases que ya tenían brecha 1–3. Solo los desfases son nuevos, no los ítems ni los arcos. |
 
+## Experimento 34. Reoptimización por ventanas para ítems grandes (exploratorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si rehacer ventanas de posiciones contiguas en una posición menos mejora el haz del experimento 27. Exploratorio, fuera de PrecPack y sin protocolo congelado (`Propuestas nuevas/emparejamiento/informe.md`). |
+| **Datos o instancias** | 47 pares de ítems grandes: 25 para ajustar y 22 para comprobar con la configuración ya fijada. Además, 22 instancias con solución conocida para separar el efecto de la cota y el de la búsqueda. |
+| **Semilla y versión** | Semilla 1 (2 en las repeticiones), 1 hilo, 8 s, 8 procesos a la vez. |
+| **Resultado y conclusión** | En los 22 pares de comprobación mejora la UB de PrecPack a 75 s en los 22 y la brecha mediana baja de 12 a 5 (8 con el haz solo). Cierra dos pares nuevos: 750_178 (0–3) en 393 y 750_196 (0–1) en 391. Más tiempo casi no ayuda. **Lectura: seguir**, con una evaluación integrada en PrecPack y pares sin usar. La mejora sigue siendo sobre todo de brecha, no de certificados. |
+
+## Experimento 35. Cota y ventanas integradas en PrecPack (ítems grandes)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si PrecPack con la cota de emparejamiento y la búsqueda por ventanas (experimentos 27 y 34) termina con menos brecha que PrecPack solo y que PrecPack con la cota y el haz. Protocolo congelado antes de lanzar (`Items grandes integrados/PROTOCOLO.md`). |
+| **Datos o instancias** | 48 pares nuevos de ítems grandes con brecha inicial de 4 o más: 8 por familia y tamaño, con bases distintas y sin las usadas para ajustar. |
+| **Semilla y versión** | Sorteo 20261223, búsqueda con semilla 1. PrecPack e1c4291 con `parche/precpack_cota_externa.patch`, 75 s (8 s para la cota y la búsqueda), 4 GiB, 4 procesos. 144 corridas, 0 fallas. Un primer lanzamiento falló antes de resolver nada por una ruta de DLL y se corrigió. |
+| **Resultado y conclusión** | Brecha final mediana: 14 con PrecPack, 5,5 con cota y haz, 4 con cota y ventanas. Ventanas frente a PrecPack: 47 mejor, 1 peor (p Holm = 7e-13); frente al haz: 38 mejor, 9 igual, 1 peor (p Holm = 1,5e-10). **Lectura prefijada: supera a los dos controles.** Cierra 2 pares frente a 0; no alcanza para afirmar una ventaja en certificados. |
+
+## Experimento 36. Refuerzo de la cota para ítems grandes (exploratorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si un LP de configuraciones y la propagación de sus precios por las precedencias suben la cota de emparejamiento, y si la brecha restante es de la cota o de la búsqueda (`Propuestas nuevas/emparejamiento/informe.md`). |
+| **Datos o instancias** | Los 48 pares del experimento 35; tramos de 25 a 190 posiciones de sus soluciones; 16 instancias de 500 ítems con óptimo conocido y estructura real; 1.188 instancias aleatorias chicas para validar. |
+| **Semilla y versión** | Semilla 1 (1 a 8 en la validación), 1 hilo por proceso, 8 procesos. |
+| **Resultado y conclusión** | La cota sube en 9 de 48 pares (1 a 6 posiciones) y supera o iguala la LB de PrecPack a 75 s en 45. La brecha mediana sigue en 4. Con óptimo conocido, la búsqueda queda a 1,5 posiciones en la mediana (8 s). **Lectura: conservar la cota nueva y pasar a mejorar la búsqueda**, que parece explicar buena parte de la brecha. |
+
+## Experimento 37. Búsqueda por expulsión para ítems grandes (exploratorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si los precios de la cota LP o una búsqueda por cadenas de expulsión mejoran las ventanas del experimento 34 a igual tiempo. Exploratorio, fuera de PrecPack (`Propuestas nuevas/emparejamiento/informe.md`). |
+| **Datos o instancias** | Ajuste: 32 instancias con óptimo conocido (500 a 1.000 ítems) y 25 pares reales. Comprobación: 22 pares no usados en este ajuste. Referencia: los 48 pares del experimento 35. |
+| **Semilla y versión** | Semillas 1 y 2 en el ajuste, 1 en la comprobación; 1 hilo, 8 s, 8 procesos. |
+| **Resultado y conclusión** | Los precios como guía no ayudan. La expulsión sí: en la comprobación la suma de brechas baja de 112 a 81 y los cierres pasan de 1 a 4 (16 mejor, 3 igual, 3 peor). En los 48 pares la brecha mediana baja de 4 a 2 y los cierres de 2 a 6. Cierres validados de forma independiente. **Lectura: seguir**, con integración y evaluación con protocolo en pares nuevos. |
+
+## Experimento 38. Expulsión y cota por masa integradas en PrecPack (confirmatorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si las cotas nuevas y la búsqueda por expulsión, dentro de PrecPack, certifican más y dejan menos brecha que PrecPack solo y que las mismas cotas con haz. Protocolo congelado (`Expulsion integrada/PROTOCOLO.md`). |
+| **Datos o instancias** | 96 pares nuevos con brecha inicial ≥ 4: 16 por familia (0–1, 0–3) y tamaño (500, 750, 1.000). |
+| **Semilla y versión** | Semilla 1; 75 s, 1 núcleo por proceso, 4 procesos, 4 GiB. 288 corridas, 0 fallas. |
+| **Resultado y conclusión** | Certificados: PrecPack 0, haz 2, expulsión 22 (22/0 y 21/1; p Holm 9,5e-7 y 1,1e-5). Brecha mediana: 14, 5 y 2 (mejor en 96/96 frente a PrecPack; 86 a 2 frente al haz). Los 24 certificados se comprobaron de forma independiente. **Lectura prefijada: supera a los dos controles en las dos medidas.** |
+
 ---
 
 *No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

@@ -1,0 +1,25 @@
+500_195 01 expulsion 255 solucion factible | cota comprobada 255 CERTIFICADO | cota del punto 255
+500_40 01 expulsion 258 solucion factible | cota comprobada 258 CERTIFICADO | cota del punto 258
+500_41 01 expulsion 255 solucion factible | cota comprobada 255 CERTIFICADO | cota del punto 255
+500_44 01 expulsion 259 solucion factible | cota comprobada 259 CERTIFICADO | cota del punto 259
+500_44 01 haz 259 solucion factible | cota comprobada 259 CERTIFICADO | cota del punto 259
+750_186 01 expulsion 395 solucion factible | cota comprobada 395 CERTIFICADO | cota del punto 395
+750_264 01 expulsion 385 solucion factible | cota comprobada 385 CERTIFICADO | cota del punto 385
+750_344 01 expulsion 386 solucion factible | cota comprobada 385 NO COMPROBADO | cota del punto 386
+750_413 01 expulsion 394 solucion factible | cota comprobada 394 CERTIFICADO | cota del punto 394
+1000_47 01 expulsion 507 solucion factible | cota comprobada 507 CERTIFICADO | cota del punto 507
+500_178 03 expulsion 251 solucion factible | cota comprobada 251 CERTIFICADO | cota del punto 251
+500_188 03 expulsion 253 solucion factible | cota comprobada 253 CERTIFICADO | cota del punto 253
+500_192 03 expulsion 263 solucion factible | cota comprobada 263 CERTIFICADO | cota del punto 263
+500_200 03 expulsion 254 solucion factible | cota comprobada 254 CERTIFICADO | cota del punto 254
+500_341 03 haz 268 solucion factible | cota comprobada 268 CERTIFICADO | cota del punto 268
+500_408 03 expulsion 262 solucion factible | cota comprobada 262 CERTIFICADO | cota del punto 262
+500_43 03 expulsion 262 solucion factible | cota comprobada 262 CERTIFICADO | cota del punto 262
+750_188 03 expulsion 400 solucion factible | cota comprobada 400 CERTIFICADO | cota del punto 400
+750_189 03 expulsion 390 solucion factible | cota comprobada 390 CERTIFICADO | cota del punto 390
+750_270 03 expulsion 391 solucion factible | cota comprobada 391 CERTIFICADO | cota del punto 391
+750_274 03 expulsion 405 solucion factible | cota comprobada 405 CERTIFICADO | cota del punto 405
+750_336 03 expulsion 392 solucion factible | cota comprobada 392 CERTIFICADO | cota del punto 392
+1000_115 03 expulsion 505 solucion factible | cota comprobada 505 CERTIFICADO | cota del punto 505
+1000_333 03 expulsion 515 solucion factible | cota comprobada 515 CERTIFICADO | cota del punto 515
+23 de 24 certificados comprobados

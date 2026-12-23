@@ -1,0 +1,2 @@
+LP global 386 suma del dual 385.666664
+OPTIMAL maximo por posicion <= 1.0 | cota comprobada 386

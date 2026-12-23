@@ -1,0 +1,18 @@
+--- a/code/src/initial_bounds.cpp
++++ b/code/src/initial_bounds.cpp
+@@ -3357,6 +3357,15 @@
+         }
+         std::cout << std::endl;
+ 
++        // Cota inferior externa (experimento 35): la respuesta empieza con una LB valida.
++        if (std::getenv("PRECPACK_PILOT_EXTERNAL_LB") != nullptr) {
++            int external = 0;
++            if (!(std::cin >> external) || external < 0 ||
++                external > current.bin_count) {
++                throw std::runtime_error("pilot returned an invalid lower bound");
++            }
++            result.lower_bound = std::max(result.lower_bound, external);
++        }
+         Assignment repaired;
+         if (!(std::cin >> repaired.bin_count)) {
+             throw std::runtime_error("pilot repair response is missing");
