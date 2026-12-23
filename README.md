@@ -6,7 +6,7 @@ El BPP-GP pide asignar ítems a contenedores numerados de capacidad C, respetand
 
 Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de referencia para BPP-GP, un módulo de **reparación con CP-SAT**. Al terminar la inicialización, el módulo intenta construir una solución con una posición menos que la mejor conocida (UB − 1), liberando un vecindario elegido por el grafo de precedencias. Si la brecha entre cotas es de una posición, cada reparación exitosa certifica el óptimo de inmediato. Una variante iterativa repite la reparación para brechas de 2 y 3.
 
-## Estado (21-12-2026)
+## Estado (23-12-2026)
 
 | Resultado | Cifras |
 |---|---|
@@ -20,6 +20,9 @@ Integrar en **PrecPack** (Wang et al., 2026), el solucionador exacto abierto de 
 | Robustez 12 GiB | A 300 s con 12 GiB, de los 54 decisivos el original certifica 15 (adelanto), agota el tiempo en 33 y la memoria en 6; el método certifica los 54 en unos 3 s (resultado intermedio) |
 | Familia 0–1 (análisis A4 y exp. 22) | En 0–1 con brecha 1 hay que empaquetar casi sin holgura (mediana 0,16 posiciones) y las precedencias no orientan el vecindario; los vecindarios por capacidad suman como mucho 2 de 38 pares, así que no se integran |
 | Brecha ≥ 4 (exp. 26) | Lectura prefijada mixta: la LB cierra cerca de 1/5 de la brecha y la UB cerca de la mitad. Hay dos regímenes: el habitual (brecha 4–9) lo certifica casi entero PrecPack; el de ítems grandes (la mitad mayores que C/2, el 39 % de los pares) queda abierto y necesita ambas cotas |
+| Regla de lista (exp. 28 a 31, exploratorios) | En brecha ≥ 4, una regla de lista clásica iguala a CP-SAT sobre el modelo completo (27 y 26 de 37 pares 0–3, frente a 9 del original). No se encadena con la reparación (0 de 102) |
+| Reparación frente a PrecPack con la regla (exp. 32, protocolo congelado) | En los mismos 248 pares, 121 certificados frente a 84 con brecha 1 (37–0) y 79 frente a 65 con brecha 2–3 (14–0) |
+| Réplica con desfases nuevos (exp. 33, protocolo congelado) | 291 pares 0–3 nunca corridos: 134 frente a 91 de 155 con brecha 1 (43–0) y 103 frente a 94 de 136 con brecha 2–3 (9–0, efecto menor). Los grafos originales comparten la secuencia de desfases |
 | Pendiente | La prueba con 24 GiB requiere un equipo con más memoria |
 
 El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](Registro%20de%20experimentos%20BPP-GP.md), y la respuesta a la revisión en [`Plan de respuesta a la revisión.md`](Plan%20de%20respuesta%20a%20la%20revisi%C3%B3n.md).
@@ -51,7 +54,7 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Proximidad/` | Vecindario por proximidad (experimento 19) |
 | `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y controles de la fase 2 (protocolo, scripts, corridas e informe) |
 | `parche/` | Diff sobre PrecPack e1c4291 que agrega el punto de reparación |
-| `*.docx`, `*.pptx` | Versión vigente de cada documento: borrador _15, guía de factibilidad _12, guía de seguimiento _5, guion _5 y dos presentaciones (`BPP-GP reparación CP-SAT en PrecPack.pptx`, diapositivas 1–3; `BPP-GP avances y resultados.pptx`, diapositivas 4–6). Al crear una versión nueva se elimina la anterior; las versiones previas quedan en el historial de git |
+| `*.docx`, `*.pptx` | Versión vigente de cada documento: borrador _16, guía de factibilidad _13, guía de seguimiento _6, guion _5 y dos presentaciones (`BPP-GP reparación CP-SAT en PrecPack.pptx`, diapositivas 1–3; `BPP-GP avances y resultados.pptx`, diapositivas 4–6). Al crear una versión nueva se elimina la anterior; las versiones previas quedan en el historial de git |
 
 Cada carpeta de experimento contiene su `PROTOCOLO.md` (congelado antes de correr, con huellas SHA-256), las listas de pares, los scripts, los CSV de resultados, los informes y las carpetas `corridas*` con la telemetría y las soluciones validadas de cada corrida.
 
