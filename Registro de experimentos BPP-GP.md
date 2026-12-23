@@ -374,6 +374,17 @@ El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
 | **Semilla y versión** | PrecPack e1c4291, CP-SAT 9.15, 75 s, 24 GiB, 4 procesos. 156 corridas, 0 fallas, 13 min. |
 | **Resultado y conclusión** | Brecha 1: 121 frente a 84 certificados, 37–0 (p Holm = 2,9e-11), ΔRMST −20,4 s. Brecha 2–3: 79 frente a 65, 14–0 (p Holm = 1,2e-4), ΔRMST −10,6 s. **Lectura prefijada: se sostiene en las dos.** La regla quita 4 de las 18 victorias de brecha 2–3 y ninguna de brecha 1. No es una réplica: los pares son los mismos de la fase 2. |
 
+## Experimento 33. Réplica en instancias con desfases nuevos (familia 0–3)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la ventaja de la reparación frente a PrecPack con la regla de cola (experimento 32) se repite en instancias nunca corridas. Método sin cambios y protocolo congelado antes de lanzar (`Replica con desfases nuevos/PROTOCOLO.md`). |
+| **Datos o instancias** | 1.575 instancias nuevas: ítems y arcos de Otto (500, 750 y 1.000 ítems) con desfases sorteados de nuevo, uniformes en {0, 1, 2, 3}. Motivo: no quedaban pares originales sin usar, y los grafos originales comparten una misma secuencia de desfases por tamaño (`revision.md`). El cribado dejó 155 pares con brecha 1 y 136 con brecha 2–3. |
+| **Semilla y versión** | Desfases con `random.Random("20261223-<n>-<k>")`; rangos con 20261224. PrecPack e1c4291, CP-SAT 9.15, 75 s, 24 GiB, 4 procesos. 582 corridas, 0 fallas, 1 h 22 min con el cribado. |
+| **Resultado y conclusión** | Brecha 1: 134 frente a 91 certificados, 43–0 (p Holm = 4,5e-13), ΔRMST −23,3 s. Brecha 2–3: 103 frente a 94, 9–0 (p Holm = 0,0039), ΔRMST −4,6 s. **Lectura prefijada: se confirma en las dos.** En brecha 2–3 el efecto es menor que en el experimento 32 y 8 de los 9 casos vienen de bases que ya tenían brecha 1–3. Solo los desfases son nuevos, no los ítems ni los arcos. |
+
 ---
 
 *No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

@@ -47,6 +47,7 @@ El detalle de cada experimento está en [`Registro de experimentos BPP-GP.md`](R
 | `Mecanismo CP-SAT/` | Por qué funcionaba CP-SAT global: una regla de lista lo iguala (experimento 30) |
 | `Regla y reparacion/` | Reparación desde la solución de la regla de lista: resultado negativo (experimento 31) |
 | `Comparacion con regla/` | Reparación frente a PrecPack con la regla de lista: la ventaja se sostiene (experimento 32) |
+| `Replica con desfases nuevos/` | Réplica en instancias con desfases nuevos: la ventaja se confirma (experimento 33) |
 | `Proximidad/` | Vecindario por proximidad (experimento 19) |
 | `Respuesta revision/` | Tabla por familia, comprobación de Gurobi y controles de la fase 2 (protocolo, scripts, corridas e informe) |
 | `parche/` | Diff sobre PrecPack e1c4291 que agrega el punto de reparación |

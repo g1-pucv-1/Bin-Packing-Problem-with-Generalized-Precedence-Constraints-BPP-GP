@@ -1,0 +1,7 @@
+evaluacion,n,family,instance,sample_rank,lb,ub
+brecha1,500,separation-03,instance_n=500_317,0,68,69
+brecha1,500,separation-03,instance_n=500_22,2,69,70
+brecha1,500,separation-03,instance_n=500_69,8,119,120
+brecha23,750,separation-03,instance_n=750_381,3,134,137
+brecha23,500,separation-03,instance_n=500_167,4,68,70
+brecha23,750,separation-03,instance_n=750_432,5,166,169
