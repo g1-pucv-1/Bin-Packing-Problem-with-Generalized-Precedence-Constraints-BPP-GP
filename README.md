@@ -76,22 +76,26 @@ La propuesta tiene dos partes: un **parche a PrecPack**, que abre un punto de re
 | Sistema | Windows 11 (Ryzen 9 6900HX, 8 núcleos, 15,3 GB) | Los scripts también corren en Linux: fijan el núcleo con `os.sched_setaffinity`. En macOS esa llamada no existe |
 | Compilador | GCC 16.2 (WinLibs POSIX UCRT, `winget install BrechtSanders.WinLibs.POSIX.UCRT`) | Cualquier compilador C++20 sirve; con MSVC hay que agrandar la pila (ver el paso 1) |
 | CMake y Ninja | CMake ≥ 3.20 | PrecPack exige 3.20 |
-| Python | 3.11.9 | Solo hace falta un paquete externo: `ortools==9.15.6755` (instala numpy y protobuf) |
+| Python | 3.11.9 | `ortools==9.15.6755` (instala numpy y protobuf). Para los ítems grandes (exp. 27 y 34 a 40), también `scipy` (aquí, 1.17.1); `Propuestas nuevas/sondas/cota_match.py` usa además `networkx` |
 | Gurobi | No | PrecPack solo lo usa con 100 ítems o menos tras el preprocesamiento, y ningún par evaluado baja de 500 (`Respuesta revision/NOTA_gurobi.md`) |
 | Memoria | 24 GiB de tope por proceso (`--memory-limit-mb 24576`) | Es un tope de PrecPack, no memoria reservada: a 75 s el pico máximo fue de 3,4 GiB. Las pruebas a 300 s sí la agotan (ver `Robustez 300s/` y `Robustez 12GiB/`) |
 
 ### 1. Compilar PrecPack con el punto de reparación
+
+Desde la carpeta de trabajo (`<TRABAJO>`, ver el paso 3):
 
 ```powershell
 git clone https://github.com/Sunkanghong-Wang/PrecPack.git
 cd PrecPack
 git checkout e1c4291
 git apply <ruta a este repositorio>\parche\precpack_e1c4291_reparacion.patch
-cmake -S code -B buildplain -G Ninja -DCMAKE_BUILD_TYPE=Release -DPRECPACK_GUROBI=OFF -DPRECPACK_ENABLE_IPO=OFF "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--stack,67108864"
-cmake --build buildplain
+cmake -S code -B ..\buildplain -G Ninja -DCMAKE_BUILD_TYPE=Release -DPRECPACK_GUROBI=OFF -DPRECPACK_ENABLE_IPO=OFF -DPRECPACK_HAS_MARCH_NATIVE=OFF -DPRECPACK_HAS_MTUNE_NATIVE=OFF "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--stack,67108864"
+cmake --build ..\buildplain
 ```
 
-- **Configuración:** es la del binario de las evaluaciones, `buildplain/precpack.exe`, con `-O3`, sin IPO, sin Gurobi y con una pila de 64 MB. Su SHA-256 es `76c8bb55…a565c3`. Otro compilador da otra huella, aunque el algoritmo es el mismo.
+**No quitar las dos opciones `NATIVE=OFF`.** Sin ellas, PrecPack se compila con `-march=native`; con GCC 16.2 en este equipo, ese binario se cae (`0xC0000005`) y falla `precpack_exactness_tests.exe` (comprobado el 24-12-2026).
+
+- **Configuración:** es la del binario de las evaluaciones, `buildplain/precpack.exe`, con `-O3`, sin instrucciones nativas, sin IPO, sin Gurobi y con una pila de 64 MB. Su SHA-256 es `76c8bb55…a565c3`. Otro compilador da otra huella, aunque el algoritmo es el mismo.
 - **Pruebas de PrecPack:** `buildplain/precpack_exactness_tests.exe` y `buildplain/precpack_interface_tests.exe` deben pasar.
 - **Con Visual Studio (MSVC):** usar `-DCMAKE_EXE_LINKER_FLAGS=/STACK:8388608`. Con la pila por defecto de 1 MB, PrecPack se cae en algunos pares (`0xC00000FD`).
 
@@ -109,7 +113,7 @@ cmake --build buildplain
 
 ```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\python -m pip install ortools==9.15.6755
+.venv\Scripts\python -m pip install ortools==9.15.6755 scipy==1.17.1
 ```
 
 Los scripts se corren con `python -I` (modo aislado) para que no los afecten variables de entorno ni paquetes del usuario. En las evaluaciones, OR-Tools estaba instalado con `pip install --target <TRABAJO>\pydeps`, y los scripts agregan esa carpeta al `sys.path`. Con un entorno virtual no hace falta.
@@ -122,6 +126,7 @@ Los scripts buscan PrecPack en una carpeta de trabajo fijada en la constante `TR
 <TRABAJO>/
 ├── PrecPack/              # el repositorio clonado en el paso 1 (instancias en data/)
 ├── buildplain/            # el binario compilado (precpack.exe)
+├── buildlb/               # el binario con el segundo parche, solo para ítems grandes (paso 6)
 └── pydeps/                # opcional: OR-Tools instalado con --target
 ```
 
@@ -167,6 +172,9 @@ Los tiempos varían algo con el equipo. Cada corrida deja en `prueba/<familia>/<
 
 Cada carpeta tiene su `PROTOCOLO.md`, con las reglas, las semillas, los comandos y las huellas SHA-256 de las listas y los scripts. Para comprobar que un archivo es el congelado, usar `Get-FileHash -Algorithm SHA256 <archivo>` y compararlo con el protocolo o con `huellas.txt`. Los ejecutores se pueden reanudar: si se interrumpen, se vuelve a lanzar el mismo comando y se saltan las corridas que ya tienen `telemetry.json`.
 
+- **Para repetir de verdad un experimento**, usar carpetas y archivos nuevos en `--work` y `--results`. Con los nombres de la tabla se reutilizan las corridas guardadas en el repositorio.
+- **Huellas que no coinciden:** el `PROTOCOLO.md` de `Brecha 2-3/`, `Proximidad/`, `Robustez 300s/` y `Robustez 12GiB/` contiene hoy los resultados, agregados después de congelarlo, y git no guarda la versión congelada. El de `Diagnostico brecha 4+/` también cambió, pero su versión congelada está en el commit `d40002cd`. En las cinco carpetas, los demás archivos de `huellas.txt` coinciden (comprobado el 24-12-2026).
+
 | Experimento | Carpeta | Comandos principales | Duración aproximada |
 |---|---|---|---|
 | Cribado de 3.150 pares (exp. 8) | `Cribado brecha 1/` | `python -I cribar_brecha.py --todos --work corridas_cribado --results cribado_completo.csv --cores 0 2 4 6`; después `python -I seleccionar_brecha1.py` | 30 min |
@@ -181,6 +189,49 @@ Cada carpeta tiene su `PROTOCOLO.md`, con las reglas, las semillas, los comandos
 - **Carga del equipo:** no correr otros procesos pesados al mismo tiempo.
 - **Variación esperable:** la inicialización de PrecPack depende del tiempo, así que en cerca del 3 % de los pares la brecha en el punto de reparación cambia en una posición entre corridas (exp. 7). Entre corridas idénticas, el tiempo varía con una mediana de 0,01 s y un máximo de 0,7 s.
 - **Análisis por intención de tratar:** vale la brecha medida en el cribado.
+
+### 6. Ítems grandes: cotas nuevas y expulsión (exp. 35, 38 y 40)
+
+Usan otro binario de PrecPack, con un segundo parche que permite recibir también una cota inferior (`PRECPACK_PILOT_EXTERNAL_LB=1`), y cuatro programas propios en C++. Desde `<TRABAJO>\PrecPack`, después del paso 1:
+
+```powershell
+git apply <ruta a este repositorio>\parche\precpack_cota_externa.patch
+cmake -S code -B ..\buildlb -G Ninja -DCMAKE_BUILD_TYPE=Release -DPRECPACK_GUROBI=OFF -DPRECPACK_ENABLE_IPO=OFF -DPRECPACK_HAS_MARCH_NATIVE=OFF -DPRECPACK_HAS_MTUNE_NATIVE=OFF "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--stack,67108864"
+cmake --build ..\buildlb
+```
+
+El `buildlb` de las evaluaciones se enlazó con la pila por defecto (2 MB); el resto de las opciones es igual. Los programas propios se compilan desde `Propuestas nuevas/`:
+
+```powershell
+foreach ($p in 'emparejamiento\haz', 'emparejamiento\ventanas', 'emparejamiento\expulsion', 'bmils\bmils') { g++ -O3 -march=native -std=c++20 -static -o "$p.exe" "$p.cpp" }
+```
+
+**Rutas.** Estos scripts no aceptan `--repo` ni `--exe`: hay que cambiar `W` en `Items grandes integrados/ejecutar.py` y `DATOS` en `Propuestas nuevas/sondas/comun.py`.
+
+**Prueba rápida (~1 min)**, desde `Expulsion integrada/`, con un par y un límite de 45 s:
+
+```powershell
+Get-Content lista.csv | Select-String '^n,', '500_44,' | ForEach-Object Line | Set-Content -Encoding ascii prueba_lista.csv
+python evaluar.py --lista prueba_lista.csv --work prueba --results prueba.csv --cores 0 --limite 45
+```
+
+**Resultado esperado** (comprobado el 24-12-2026 con todos los binarios recompilados), `instance_n=500_44 separation-01`:
+
+| Brazo | Resultado |
+|---|---|
+| PrecPack solo (`original`) | 259..267 a los 45 s |
+| Cotas y haz (`haz`) | certifica 259 en ~12 s |
+| Cotas y expulsión (`expulsion`) | certifica 259 en ~6 s |
+
+**Evaluaciones completas.** Con binarios recompilados no sirve `lanzar.sh`: exige las huellas de los ejecutables originales y reutiliza las corridas guardadas. En su lugar, con una carpeta nueva:
+
+| Experimento | Carpeta | Comando | Duración máxima |
+|---|---|---|---|
+| 35 | `Items grandes integrados/` | `python ejecutar.py --lista lista.csv --work corridas_nuevas --results resultados_nuevos.csv --cores 0 2 4 6` | ~46 min |
+| 38 | `Expulsion integrada/` | `python evaluar.py --lista lista.csv --work corridas_nuevas --results resultados_nuevos.csv --cores 0 2 4 6` | ~92 min |
+| 40 | `Control BM-ILS/` | `python evaluar.py --lista "../Expulsion integrada/lista.csv" --work corridas_nuevas --results resultados_nuevos.csv --cores 0 2 4 6` | ~32 min |
+
+Si `precpack.exe` falla con `0xC0000139`, está cargando las DLL de otro MinGW, por ejemplo las de Git Bash: poner la carpeta `mingw64\bin` de WinLibs primero en el `PATH`.
 
 ### Datos no incluidos
 
