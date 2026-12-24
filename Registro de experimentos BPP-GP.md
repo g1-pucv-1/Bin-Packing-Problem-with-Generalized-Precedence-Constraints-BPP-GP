@@ -440,6 +440,28 @@ El equipo es una computadora personal con Ryzen 9 6900HX y Windows 11.
 | **Semilla y versión** | Semilla 1; 75 s, 1 núcleo por proceso, 4 procesos, 4 GiB. 288 corridas, 0 fallas. |
 | **Resultado y conclusión** | Certificados: PrecPack 0, haz 2, expulsión 22 (22/0 y 21/1; p Holm 9,5e-7 y 1,1e-5). Brecha mediana: 14, 5 y 2 (mejor en 96/96 frente a PrecPack; 86 a 2 frente al haz). Los 24 certificados se comprobaron de forma independiente. **Lectura prefijada: supera a los dos controles en las dos medidas.** |
 
+## Experimento 39. Reimplementación y validación de BM-ILS
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si una versión propia de BM-ILS (Kramer et al., 2017) reproduce los resultados publicados y sirve como control (`Propuestas nuevas/bmils/LEEME.md`). |
+| **Datos o instancias** | Los 42 pares por grupo de la tabla 1 del artículo (100 y 1.000 ítems) y 35 pares de ítems grandes de la tabla 3 (SALBP-I, 1.000 ítems). |
+| **Semilla y versión** | Semilla 1, 1 hilo; 20 s con 100 ítems y 60 s con 1.000. |
+| **Resultado y conclusión** | En ítems grandes la brecha media es 0,93 %, frente a 0,96 % publicada en 300 s. En la tabla 1 iguala o mejora cuatro de seis grupos y queda algo por detrás en 0–3 (2,24 % frente a 1,92 % con 1.000 ítems). **Lectura: control válido para ítems grandes, no para ítems pequeños.** |
+
+## Experimento 40. Expulsión frente a BM-ILS (confirmatorio)
+
+| Celda | Contenido |
+|---|---|
+| **Fecha** | Miércoles 23 de diciembre de 2026 |
+| **Quién** | Ignacio Carrillo, computadora personal |
+| **Qué se probó** | Si la expulsión supera a BM-ILS, la heurística publicada, con las mismas cotas, punto de PrecPack y tiempo. Protocolo congelado (`Control BM-ILS/PROTOCOLO.md`). |
+| **Datos o instancias** | Los 96 pares del experimento 38. Los brazos anteriores no se repitieron. |
+| **Semilla y versión** | Semilla 1; 75 s, 1 núcleo por proceso, 4 procesos, 4 GiB. 96 corridas, 0 fallas. |
+| **Resultado y conclusión** | Certificados: expulsión 22, BM-ILS 7 (15 a 0; p Holm 6,1e-5). Brecha mediana 2 y 3 (72 a favor, 23 iguales, 1 en contra; p Holm 3,1e-20). BM-ILS supera a PrecPack en 95 pares y al haz en 69. **Lectura prefijada: gana la expulsión en las dos medidas.** |
+
 ---
 
 *No se incluyen como experimentos tres tareas sin corridas nuevas: el sorteo de 120 pares reservados del 14 de diciembre (reemplazado por el cribado), el reanálisis de la acción 1 con el script nuevo y el análisis del mecanismo de la reparación del 15 de diciembre, hecho con los resultados ya existentes (`Mecanismo de la reparacion/informe_mecanismo.md`).*

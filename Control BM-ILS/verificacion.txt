@@ -1,0 +1,8 @@
+500_195 01 bmils 255 solucion factible | cota comprobada 255 CERTIFICADO | cota del punto 255
+500_44 01 bmils 259 solucion factible | cota comprobada 259 CERTIFICADO | cota del punto 259
+500_178 03 bmils 251 solucion factible | cota comprobada 251 CERTIFICADO | cota del punto 251
+500_188 03 bmils 253 solucion factible | cota comprobada 253 CERTIFICADO | cota del punto 253
+500_192 03 bmils 263 solucion factible | cota comprobada 263 CERTIFICADO | cota del punto 263
+500_43 03 bmils 262 solucion factible | cota comprobada 262 CERTIFICADO | cota del punto 262
+750_336 03 bmils 392 solucion factible | cota comprobada 392 CERTIFICADO | cota del punto 392
+7 de 7 certificados comprobados

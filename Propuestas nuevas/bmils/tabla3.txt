@@ -1,0 +1,8 @@
+clase 26-50: nuestra 0.35 % | publicada 0.42 (180 s) 0.34 (300 s)
+clase 101-125: nuestra 0.47 % | publicada 0.56 (180 s) 0.48 (300 s)
+clase 176-200: nuestra 0.78 % | publicada 0.99 (180 s) 0.86 (300 s)
+clase 251-275: nuestra 1.75 % | publicada 1.82 (180 s) 1.67 (300 s)
+clase 326-350: nuestra 0.47 % | publicada 0.51 (180 s) 0.44 (300 s)
+clase 401-425: nuestra 0.92 % | publicada 1.14 (180 s) 1.07 (300 s)
+clase 476-500: nuestra 1.79 % | publicada 2.02 (180 s) 1.89 (300 s)
+media: nuestra 0.93 | publicada 1.07 (180 s) 0.96 (300 s)

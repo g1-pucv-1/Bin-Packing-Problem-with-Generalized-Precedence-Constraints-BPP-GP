@@ -1,0 +1,18 @@
+14a62e4ecd23e8e5a7be2e0bea9be232006d1ad2aa12c8fc4b098db4db3fb350 *PROTOCOLO.md
+33075737cc71416697d6977b1bf412e63a1c8896ddc7142081684b447c148ea9 *evaluar.py
+8f014dcafa622befb0a0418a681bdd59f7a13add6976f71af693d8bbd8144632 *analizar.py
+c97eff221b0d57676c31dc65d8b9f19625e3e8936a8f6025e79bb28ef4eb9582 *../Expulsion integrada/lista.csv
+c202cccb88eb8971d4df56fccd62f060252456846c8dfefa0e7d33f3195f464a *../Expulsion integrada/resultados.csv
+69c964abb4ff3c474ce2eb5abef272399dd5cb9b8517ebff84190d103bfdb9e2 *../Propuestas nuevas/bmils/bmils.cpp
+77f612aa04f149b3f6b2119ad75d598bf6ca89d5948627dadcdedefbd4158a0b *../Propuestas nuevas/bmils/bmils.exe
+ed49e0d1ca34dc09c2e3d7116ec76a610f0bb5dbbdb492bbad1bf4ecd2639553 *../Items grandes integrados/ejecutar.py
+c0017adc9a61ceee6ef1cdb9aa78c59804b07955bbb5f384fbcef531fc14f3be *../Propuestas nuevas/emparejamiento/cota_emp.py
+8109169266682b028213439f908bfc2321ad36bce06a797ddf33f3bb5dd104e9 *../Propuestas nuevas/emparejamiento/cota_lp.py
+f51f2336730228bccdab728e5b4db2202d1dc16e7292e6103cfe230d8a0c40ab *../Propuestas nuevas/emparejamiento/cota_masa.py
+cbbbdb0be959b417264b5b76f02ee1e0aab3a7ff0a08d0a03cea0fc3e521d95a *../Propuestas nuevas/sondas/comun.py
+0936c1b966779d8b6fa11cbbadb6ae3b873ec3b3d91aed0762f2c7f937fa3406 *../Propuestas nuevas/sondas/cota_l2_fn.py
+999276019b944fb1ddcba1c0ee7b19ec95660047b53ef2d6cb933a9d89033947 *../Medicion/evaluar_75.py
+c2b5683711721f1ed0abe4b0b7d2229ddb56168c6db0cf9ac085f4533004c04c *../Prueba Piloto/piloto_otto.py
+a35723287744314151ec91f4106a8d6b15e4b09812c91e75570b1537be8c5a14 *../Respuesta revision/Fase 2/analizar_fase2.py
+c6d9d7c7cd99c4ccf079411033ae919314fccee598d1b49e818023aa034e7b80 *../parche/precpack_cota_externa.patch
+1f744ef91b9e3ea74d715258a1f636859959c2a142061fe2522b0da20789a4c0 */c/Users/ignac/Documents/Codex/2026-12-11/ne/work/buildlb/precpack.exe

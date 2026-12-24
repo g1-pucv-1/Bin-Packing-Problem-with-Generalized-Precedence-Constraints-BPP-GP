@@ -1,0 +1,1 @@
+{"instance": "instance_n=500_104", "n": 500, "family": "separation-01", "arm": "bmils", "sample_rank": 38, "hook_lb": 251, "hook_ub": 270, "cota": 256, "haz_ub": 270, "ext_ub": 262, "cota_s": 1.135, "ext_s": 31.031, "lower": 256, "upper": 262, "status": "TIME_LIMIT", "solver_s": 75.0281242, "peak_bytes": 358895592, "states": 1982003}

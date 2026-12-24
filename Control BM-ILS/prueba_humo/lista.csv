@@ -1,0 +1,5 @@
+n,family,instance,sample_rank
+500,separation-03,instance_n=500_347,0
+1000,separation-03,instance_n=1000_120,1
+500,separation-03,instance_n=500_479,2
+1000,separation-01,instance_n=1000_479,3

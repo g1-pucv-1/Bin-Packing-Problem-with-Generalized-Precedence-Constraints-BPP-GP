@@ -1,0 +1,5 @@
+instance,n,family,arm,sample_rank,hook_lb,hook_ub,cota,haz_ub,ext_ub,cota_s,ext_s,lower,upper,status,solver_s,peak_bytes,states
+instance_n=1000_479,1000,separation-01,bmils,3,513,581,541,581,551,6.993,34.008,541,551,TIME_LIMIT,45.001611,41928640,33053
+instance_n=500_347,500,separation-03,bmils,0,253,277,263,277,263,1.603,21.095,263,263,OPTIMAL,24.0993792,6774808,6790
+instance_n=500_479,500,separation-03,bmils,2,268,322,286,322,300,2.857,31.305,286,300,TIME_LIMIT,45.0054004,94525480,290301
+instance_n=1000_120,1000,separation-03,bmils,1,504,556,519,556,520,6.575,33.544,519,520,TIME_LIMIT,45.0111941,293611904,503659
